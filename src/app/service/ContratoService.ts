@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -9,7 +10,7 @@ export class ContratoService {
 
   private http = inject(HttpClient);
 
-  private apiUrl = 'http://localhost:8080/api/contratos';
+  private apiUrl = `${environment.apiUrl}/contratos`;
 
   // Criar contrato
   criarContrato(dados: {
@@ -28,10 +29,7 @@ export class ContratoService {
   }
 
   // Enviar dados do cliente
-  preencherContrato(
-    token: string,
-    dadosCliente: any
-  ): Observable<void> {
+  preencherContrato(token: string, dadosCliente: any): Observable<void> {
     return this.http.post<void>(
       `${this.apiUrl}/publico/${token}/preencher`,
       dadosCliente
@@ -39,10 +37,7 @@ export class ContratoService {
   }
 
   // Enviar histórico de saúde
-  salvarHistoricoSaude(
-    token: string,
-    historicoSaude: any
-  ): Observable<void> {
+  salvarHistoricoSaude(token: string, historicoSaude: any): Observable<void> {
     return this.http.post<void>(
       `${this.apiUrl}/publico/${token}/historico-saude`,
       historicoSaude
@@ -50,17 +45,14 @@ export class ContratoService {
   }
 
   // Enviar autorização de imagem
-  salvarAutorizacaoImagem(
-    token: string,
-    autorizacaoImagem: string
-  ): Observable<void> {
+  salvarAutorizacaoImagem(token: string, autorizacaoImagem: string): Observable<void> {
     return this.http.put<void>(
       `${this.apiUrl}/publico/${token}/autorizacao-imagem`,
       autorizacaoImagem
     );
   }
 
-  // FINALIZAR ATENDIMENTO ENVIANDO TODOS OS DADOS
+  // Finalizar atendimento
   finalizarAtendimento(
     token: string,
     dados: {
@@ -131,7 +123,7 @@ export class ContratoService {
     );
   }
 
-  // Visualizar PDF original pelo ID (área administrativa)
+  // Visualizar PDF original pelo ID
   visualizarPdfOriginal(id: number): Observable<Blob> {
     return this.http.get(
       `${this.apiUrl}/${id}/pdf-original`,
@@ -139,13 +131,11 @@ export class ContratoService {
     );
   }
 
-
-    // Sincronizar assinatura com a Autentique
+  // Sincronizar assinatura com a Autentique
   sincronizarAssinatura(id: number): Observable<any> {
     return this.http.post<any>(
       `${this.apiUrl}/${id}/sincronizar-assinatura`,
       {}
     );
   }
-
 }
