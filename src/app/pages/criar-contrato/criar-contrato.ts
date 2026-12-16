@@ -1,5 +1,4 @@
-
-import { Component, inject, ChangeDetectorRef  } from '@angular/core';
+import { Component, inject, ChangeDetectorRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { ContratoService } from '../../service/ContratoService';
@@ -15,6 +14,7 @@ export class CriarContrato {
 
   private contratoService = inject(ContratoService);
   private cdr = inject(ChangeDetectorRef);
+
   nomeCliente: string = '';
   telefone: string = '';
   linkContrato: string = '';
@@ -46,8 +46,9 @@ export class CriarContrato {
 
         console.log('Token recebido:', resposta.token);
 
+        // Gera o link usando o endereço atual do sistema
         this.linkContrato =
-          'http://localhost:4200/preencher-contrato/' + resposta.token;
+          window.location.origin + '/preencher-contrato/' + resposta.token;
 
         this.cdr.detectChanges();
 

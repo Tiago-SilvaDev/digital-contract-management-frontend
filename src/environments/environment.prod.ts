@@ -1,6 +1,4 @@
-
-
 export const environment = {
   production: true,
-  apiUrl: 'https://SEU-BACKEND-PUBLICADO/api'
+  apiUrl: 'https://digital-contract-management-backend-production.up.railway.app/api'
 };
