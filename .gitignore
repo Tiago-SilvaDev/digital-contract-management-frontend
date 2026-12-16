@@ -42,3 +42,13 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+# Arquivos de ambiente e informações sensíveis
+.env
+.env.*
+!.env.example
+*.local
+
+# Logs
+*.log
+# Arquivos auxiliares da ferramenta Modernize
+.github/modernize/

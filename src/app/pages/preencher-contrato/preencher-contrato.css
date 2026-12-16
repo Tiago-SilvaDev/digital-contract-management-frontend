@@ -1,0 +1,721 @@
+
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #e8dfd1;
+  color: #51412f;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.page-container {
+  width: 100%;
+  min-height: 100vh;
+  padding: 35px 20px;
+}
+
+/* CABEÇALHO */
+
+.page-header {
+  max-width: 1050px;
+  margin: 0 auto 35px;
+  text-align: center;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.brand-name {
+  color: #987642;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.brand-subtitle {
+  color: #806b51;
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+
+/* MENSAGENS */
+
+.message {
+  max-width: 900px;
+  margin: 0 auto 20px;
+  padding: 15px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.error {
+  background: #f8e5e2;
+  color: #a33428;
+  border: 1px solid #e7b8b2;
+}
+
+.success {
+  background: #e5f1e5;
+  color: #356b3c;
+  border: 1px solid #b7d4ba;
+}
+
+/* BOAS-VINDAS */
+
+.welcome-card {
+  max-width: 1050px;
+  margin: 0 auto 25px;
+  padding: 45px;
+  background: #f5efe4;
+  border-radius: 18px;
+  border: 1px solid #dfd1bb;
+  box-shadow: 0 8px 25px rgba(80, 60, 35, 0.06);
+}
+
+.section-label {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #987642;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.welcome-card h1 {
+  max-width: 650px;
+  margin: 0 0 15px;
+  color: #51412f;
+  font-family: Georgia, serif;
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.welcome-card > p {
+  max-width: 650px;
+  color: #806f5b;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.patient-info {
+  margin-top: 30px;
+  padding-top: 25px;
+  border-top: 1px solid #dfd1bb;
+}
+
+.patient-info > span {
+  color: #987642;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.patient-info h2 {
+  margin: 8px 0;
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 400;
+}
+
+.patient-info p {
+  color: #806f5b;
+}
+
+.patient-info strong {
+  color: #987642;
+}
+
+/* PROGRESSO */
+
+.progress-section {
+  max-width: 1050px;
+  margin: 0 auto 25px;
+  padding: 25px 30px;
+  background: #f5efe4;
+  border-radius: 15px;
+  border: 1px solid #dfd1bb;
+}
+
+.progress-information {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 15px;
+  color: #987642;
+  font-size: 12px;
+}
+
+.progress-information strong {
+  color: #51412f;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 7px;
+  overflow: hidden;
+  background: #e3d8c7;
+  border-radius: 20px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #987642;
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+.steps-list {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.step-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #e3d8c7;
+  color: #806f5b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.step-item.active,
+.step-item.completed {
+  background: #987642;
+  color: white;
+}
+
+/* CARTÃO PRINCIPAL */
+
+.form-card {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 45px;
+  background: #f5efe4;
+  border: 1px solid #dfd1bb;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(80, 60, 35, 0.06);
+}
+
+.form-card h2 {
+  margin: 0 0 12px;
+  color: #51412f;
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: 400;
+}
+
+.form-card h3 {
+  margin: 35px 0 12px;
+  padding-top: 25px;
+  border-top: 1px solid #dfd1bb;
+  color: #987642;
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: 400;
+}
+
+.form-card section > p {
+  margin-bottom: 30px;
+  color: #806f5b;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* FORMULÁRIO DE DADOS PESSOAIS */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-group label,
+.health-question label {
+  color: #66543e;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* PERGUNTAS DE SAÚDE */
+
+.health-section {
+  width: 100%;
+}
+
+.health-question {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 20px;
+  background: #eee6d9;
+  border: 1px solid #e1d5c3;
+  border-radius: 12px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.health-question:focus-within {
+  border-color: #b69a70;
+  box-shadow: 0 0 0 3px rgba(152, 118, 66, 0.08);
+}
+
+/* CAMPOS */
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 14px;
+  background: #fffdf9;
+  border: 1px solid #d8cbb7;
+  border-radius: 8px;
+  outline: none;
+  color: #51412f;
+  font-family: inherit;
+  font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #a99a85;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #987642;
+  box-shadow: 0 0 0 3px rgba(152, 118, 66, 0.10);
+}
+
+select {
+  cursor: pointer;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+/* BOTÕES */
+
+.form-actions,
+.health-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 35px;
+  padding-top: 25px;
+  border-top: 1px solid #dfd1bb;
+}
+
+button {
+  min-width: 170px;
+  padding: 14px 25px;
+  background: #987642;
+  border: 1px solid #987642;
+  border-radius: 8px;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+  background: #806137;
+  border-color: #806137;
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.secondary-button {
+  background: transparent;
+  color: #806b51;
+  border: 1px solid #c9b99f;
+}
+
+.secondary-button:hover:not(:disabled) {
+  background: #e9dfd0;
+  color: #51412f;
+  border-color: #987642;
+}
+
+/* DOCUMENTOS */
+
+.document-section {
+  min-height: 350px;
+}
+
+.document-placeholder {
+  margin-top: 25px;
+  padding: 35px;
+  background: #eee6d9;
+  border: 1px solid #dfd1bb;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.document-placeholder p {
+  margin: 0;
+  color: #806f5b;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* RODAPÉ */
+
+.page-footer {
+  max-width: 1050px;
+  margin: 35px auto 0;
+  padding: 20px;
+  text-align: center;
+  border-top: 1px solid #d5c7b2;
+}
+
+.page-footer p {
+  margin: 0;
+  color: #987642;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+/* RESPONSIVIDADE GERAL */
+
+@media (max-width: 700px) {
+
+  .page-container {
+    padding: 20px 12px;
+  }
+
+  .welcome-card,
+  .form-card {
+    padding: 25px 18px;
+  }
+
+  .welcome-card h1 {
+    font-size: 28px;
+  }
+
+  .form-card h2 {
+    font-size: 25px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full-width {
+    grid-column: auto;
+  }
+
+  .progress-section {
+    padding: 20px 15px;
+  }
+
+  .progress-information {
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .step-item {
+    width: 25px;
+    height: 25px;
+    font-size: 10px;
+  }
+
+  .health-question {
+    padding: 16px;
+  }
+
+  .form-actions,
+  .health-buttons {
+    flex-direction: column-reverse;
+  }
+
+  button {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   CONTRATO DE PRESTAÇÃO DE SERVIÇOS
+========================================= */
+
+.contract-document {
+  width: 100%;
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 55px 65px;
+  background: #fff;
+  color: #292929;
+  border: 1px solid #e2ded6;
+  border-radius: 4px;
+  box-shadow: 0 5px 25px rgba(60, 45, 25, 0.08);
+  font-family: 'Times New Roman', Georgia, serif;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+/* CABEÇALHO DO DOCUMENTO */
+
+.contract-header {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.contract-label {
+  display: block;
+  margin-bottom: 12px;
+  color: #987642;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.contract-header h2 {
+  margin: 0 0 8px;
+  color: #292929;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.contract-header p {
+  margin: 0;
+  color: #555;
+  font-size: 14px;
+}
+
+.contract-divider {
+  width: 65px;
+  height: 2px;
+  margin: 25px auto;
+  background: #987642;
+  border: none;
+}
+
+/* TEXTO DO CONTRATO */
+
+.contract-content {
+  text-align: justify;
+}
+
+.contract-intro {
+  margin-bottom: 25px;
+  text-align: justify;
+}
+
+.contract-content p {
+  margin: 12px 0;
+}
+
+.contract-content strong {
+  color: #292929;
+}
+
+.contract-patient-data {
+  margin: 20px 0;
+  padding: 18px 20px;
+  background: #faf9f6;
+  border: 1px solid #e6dfd3;
+  border-left: 3px solid #987642;
+  border-radius: 3px;
+}
+
+.contract-patient-data p {
+  margin: 5px 0;
+}
+
+/* TÍTULOS DAS CLÁUSULAS */
+
+.contract-section-title {
+  margin: 28px 0 12px;
+  padding-bottom: 7px;
+  color: #806137;
+  border-bottom: 1px solid #ded5c8;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.contract-item {
+  margin: 12px 0;
+  text-align: justify;
+}
+
+/* DATA */
+
+.contract-date {
+  margin: 45px 0 55px;
+  text-align: center;
+}
+
+/* ASSINATURA ELETRÔNICA */
+
+.electronic-signature-notice {
+  margin-top: 55px;
+  padding: 30px;
+  background: #faf9f6;
+  border: 1px solid #dfd1bb;
+  border-radius: 8px;
+  text-align: center;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.signature-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  margin: 0 auto 15px;
+  background: #987642;
+  border-radius: 50%;
+  color: white;
+  font-size: 22px;
+}
+
+.electronic-signature-notice h3 {
+  margin: 0 0 15px;
+  padding: 0;
+  border: none;
+  color: #806137;
+  font-family: Georgia, serif;
+  font-size: 21px;
+  font-weight: 400;
+}
+
+.electronic-signature-notice p {
+  color: #66543e;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.signature-parties {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  margin-top: 35px;
+}
+
+.signature-parties div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  border-top: 1px solid #987642;
+}
+
+.signature-parties strong {
+  color: #806137;
+  font-size: 12px;
+}
+
+.signature-parties span {
+  color: #51412f;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.signature-parties small {
+  color: #987642;
+  font-size: 11px;
+}
+
+.signature-pending-note {
+  margin-top: 25px !important;
+  padding-top: 15px;
+  border-top: 1px solid #e6dfd3;
+  color: #806f5b !important;
+  font-size: 12px !important;
+}
+
+/* TESTEMUNHAS */
+
+.contract-witnesses {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  margin-top: 55px;
+}
+
+.contract-witnesses p {
+  margin-bottom: 35px;
+  font-weight: 700;
+}
+
+/* RESPONSIVIDADE DO CONTRATO */
+
+@media (max-width: 700px) {
+
+  .contract-document {
+    padding: 30px 20px;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .contract-header h2 {
+    font-size: 18px;
+  }
+
+  .signature-parties,
+  .contract-witnesses {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .electronic-signature-notice {
+    padding: 22px 16px;
+  }
+
+  .contract-date {
+    margin: 35px 0;
+  }
+}
+
+/* IMPRESSÃO DO CONTRATO */
+
+@media print {
+
+  .contract-document {
+    max-width: 100%;
+    margin: 0;
+    padding: 20px;
+    border: none;
+    box-shadow: none;
+  }
+
+}

@@ -1,0 +1,1714 @@
+<div class="page-container">
+
+  <header class="page-header">
+    <div class="brand">
+      <span class="brand-name">DRA. FABIANE CINTRA</span>
+      <span class="brand-subtitle">ODONTOLOGIA ESTÉTICA</span>
+    </div>
+  </header>
+
+  @if (carregando) {
+    <div class="document-placeholder">
+      <p>Carregando informações do contrato...</p>
+    </div>
+  } @else {
+
+    @if (mensagemErro) {
+      <div class="message error">
+        {{ mensagemErro }}
+      </div>
+    }
+
+    @if (mensagemSucesso) {
+      <div class="message success">
+        {{ mensagemSucesso }}
+      </div>
+    }
+
+    <section class="welcome-card">
+      <span class="section-label">SEU ATENDIMENTO DIGITAL</span>
+
+      <h1>Uma experiência de cuidado começa aqui.</h1>
+
+      <p>
+        Preparamos este espaço para você consultar as informações
+        do seu tratamento e realizar o preenchimento dos documentos.
+      </p>
+
+      @if (contrato) {
+        <div class="patient-info">
+          <span>SEJA BEM-VINDO(A)</span>
+          <h2>{{ contrato.nomeCliente }}</h2>
+
+          <p>
+            Investimento no tratamento:
+            <strong>
+              {{ contrato.valor | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+            </strong>
+          </p>
+        </div>
+      }
+    </section>
+
+    <section class="progress-section">
+      <div class="progress-information">
+        <span>ETAPA {{ etapaAtual }} DE {{ totalEtapas }}</span>
+        <strong>{{ etapas[etapaAtual - 1] }}</strong>
+      </div>
+
+      <div class="progress-bar">
+        <div
+          class="progress-fill"
+          [style.width.%]="(etapaAtual / totalEtapas) * 100">
+        </div>
+      </div>
+
+      <div class="steps-list">
+        @for (etapa of etapas; track etapa; let i = $index) {
+          <span
+            class="step-item"
+            [class.active]="etapaAtual === i + 1"
+            [class.completed]="etapaAtual > i + 1">
+            {{ i + 1 }}
+          </span>
+        }
+      </div>
+    </section>
+
+    <main class="form-card">
+
+      <!-- ETAPA 1: DADOS PESSOAIS -->
+
+      @if (etapaAtual === 1) {
+        <section>
+          <span class="section-label">ETAPA 01</span>
+          <h2>Seus dados pessoais</h2>
+
+          <p>
+            Confira e preencha seus dados para continuar.
+          </p>
+
+          <form (ngSubmit)="salvarDadosPessoais()">
+            <div class="form-grid">
+
+              <div class="form-group full-width">
+                <label>Nome completo</label>
+                <input
+                  type="text"
+                  name="nome"
+                  [(ngModel)]="dadosCliente.nome"
+                  required
+                  placeholder="Digite seu nome completo">
+              </div>
+
+              <div class="form-group">
+                <label>CPF</label>
+                <input
+                  type="text"
+                  name="cpf"
+                  [(ngModel)]="dadosCliente.cpf"
+                  required
+                  placeholder="00000000000">
+              </div>
+
+              <div class="form-group">
+                <label>RG</label>
+                <input
+                  type="text"
+                  name="rg"
+                  [(ngModel)]="dadosCliente.rg"
+                  placeholder="Digite seu RG">
+              </div>
+
+              <div class="form-group">
+                <label>Telefone</label>
+                <input
+                  type="tel"
+                  name="telefone"
+                  [(ngModel)]="dadosCliente.telefone"
+                  required
+                  placeholder="Digite seu telefone">
+              </div>
+
+              <div class="form-group">
+                <label>E-mail</label>
+                <input
+                  type="email"
+                  name="email"
+                  [(ngModel)]="dadosCliente.email"
+                  placeholder="Digite seu e-mail">
+              </div>
+
+              <div class="form-group">
+                <label>CEP</label>
+                <input
+                  type="text"
+                  name="cep"
+                  [(ngModel)]="dadosCliente.cep"
+                  placeholder="00000000">
+              </div>
+
+              <div class="form-group">
+                <label>Estado</label>
+                <input
+                  type="text"
+                  name="estado"
+                  [(ngModel)]="dadosCliente.estado"
+                  placeholder="Ex: DF">
+              </div>
+
+              <div class="form-group">
+                <label>Cidade</label>
+                <input
+                  type="text"
+                  name="cidade"
+                  [(ngModel)]="dadosCliente.cidade"
+                  placeholder="Digite sua cidade">
+              </div>
+
+              <div class="form-group">
+                <label>Bairro</label>
+                <input
+                  type="text"
+                  name="bairro"
+                  [(ngModel)]="dadosCliente.bairro"
+                  placeholder="Digite seu bairro">
+              </div>
+
+              <div class="form-group">
+                <label>Logradouro</label>
+                <input
+                  type="text"
+                  name="logradouro"
+                  [(ngModel)]="dadosCliente.logradouro"
+                  placeholder="Rua, avenida...">
+              </div>
+
+              <div class="form-group">
+                <label>Número</label>
+                <input
+                  type="text"
+                  name="numero"
+                  [(ngModel)]="dadosCliente.numero"
+                  placeholder="Número">
+              </div>
+
+              <div class="form-group">
+                <label>Complemento</label>
+                <input
+                  type="text"
+                  name="complemento"
+                  [(ngModel)]="dadosCliente.complemento"
+                  placeholder="Apartamento, bloco...">
+              </div>
+
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" [disabled]="salvando">
+                {{ salvando ? 'Salvando...' : 'Salvar e continuar' }}
+              </button>
+            </div>
+          </form>
+        </section>
+      }
+
+      <!-- ETAPA 2: HISTÓRICO DE SAÚDE -->
+
+      @if (etapaAtual === 2) {
+        <section class="health-section">
+          <span class="section-label">ETAPA 02</span>
+          <h2>Histórico de saúde</h2>
+
+          <p>
+            Para sua segurança, precisamos conhecer algumas informações
+            sobre seu estado de saúde.
+          </p>
+
+          <div class="health-question">
+            <label>1. Está em tratamento médico atualmente?</label>
+            <select
+              name="tratamentoMedico"
+              [(ngModel)]="historicoSaude.tratamentoMedico">
+              <option value="">Selecione</option>
+              <option value="SIM">Sim</option>
+              <option value="NAO">Não</option>
+            </select>
+          </div>
+
+          <div class="health-question">
+            <label>2. Faz uso de medicamentos?</label>
+            <select
+              name="medicamentos"
+              [(ngModel)]="historicoSaude.medicamentos">
+              <option value="">Selecione</option>
+              <option value="SIM">Sim</option>
+              <option value="NAO">Não</option>
+            </select>
+
+            @if (historicoSaude.medicamentos === 'SIM') {
+              <input
+                type="text"
+                name="medicamentosQuais"
+                [(ngModel)]="historicoSaude.medicamentosQuais"
+                placeholder="Quais medicamentos?">
+            }
+          </div>
+
+          <div class="health-question">
+            <label>3. Já esteve doente ou hospitalizado?</label>
+            <select
+              name="doenteOuHospitalizado"
+              [(ngModel)]="historicoSaude.doenteOuHospitalizado">
+              <option value="">Selecione</option>
+              <option value="SIM">Sim</option>
+              <option value="NAO">Não</option>
+            </select>
+          </div>
+
+          <div class="health-question">
+            <label>4. Já teve convulsões?</label>
+            <select
+              name="convulsoes"
+              [(ngModel)]="historicoSaude.convulsoes">
+              <option value="">Selecione</option>
+              <option value="SIM">Sim</option>
+              <option value="NAO">Não</option>
+            </select>
+          </div>
+
+          <div class="health-question">
+            <label>5. Tem problemas sanguíneos ou de coagulação?</label>
+            <select
+              name="problemasSanguineos"
+              [(ngModel)]="historicoSaude.problemasSanguineos">
+              <option value="">Selecione</option>
+              <option value="SIM">Sim</option>
+              <option value="NAO">Não</option>
+            </select>
+          </div>
+
+          <div class="health-question">
+            <label>6. Tem problemas com anestesia dentária?</label>
+            <select
+              name="problemasAnestesia"
+              [(ngModel)]="historicoSaude.problemasAnestesia">
+              <option value="">Selecione</option>
+              <option value="SIM">Sim</option>
+              <option value="NAO">Não</option>
+            </select>
+          </div>
+
+          <div class="health-question">
+            <label>7. Já sofreu trauma na face?</label>
+            <select
+              name="traumaFace"
+              [(ngModel)]="historicoSaude.traumaFace">
+              <option value="">Selecione</option>
+              <option value="SIM">Sim</option>
+              <option value="NAO">Não</option>
+            </select>
+          </div>
+
+          <div class="health-question">
+            <label>8. Está grávida?</label>
+            <select
+              name="gravida"
+              [(ngModel)]="historicoSaude.gravida">
+              <option value="">Selecione</option>
+              <option value="SIM">Sim</option>
+              <option value="NAO">Não</option>
+              <option value="NAO_SE_APLICA">Não se aplica</option>
+            </select>
+          </div>
+
+          <h3>Histórico de doenças</h3>
+
+          <p>
+            Informe se possui ou já possuiu alguma das condições abaixo.
+          </p>
+
+          <div class="health-question">
+            <label>Febre reumática</label>
+            <select
+              name="febreReumatica"
+              [(ngModel)]="historicoSaude.febreReumatica">
+              <option value="">Selecione</option>
+              <option value="SIM">Sim</option>
+              <option value="NAO">Não</option>
+            </select>
+          </div>
+
+          <div class="health-question">
+            <label>Problemas cardíacos</label>
+            <select
+              name="problemasCardiacos"
+              [(ngModel)]="historicoSaude.problemasCardiacos">
+              <option value="">Selecione</option>
+              <option value="SIM">Sim</option>
+              <option value="NAO">Não</option>
+            </select>
+          </div>
+
+          <div class="health-question">
+            <label>Problemas renais</label>
+            <select
+              name="problemasRenais"
+              [(ngModel)]="historicoSaude.problemasRenais">
+              <option value="">Selecione</option>
+              <option value="SIM">Sim</option>
+              <option value="NAO">Não</option>
+            </select>
+          </div>
+
+          <div class="health-question">
+            <label>Problemas gástricos</label>
+            <select
+              name="problemasGastricos"
+              [(ngModel)]="historicoSaude.problemasGastricos">
+              <option value="">Selecione</option>
+              <option value="SIM">Sim</option>
+              <option value="NAO">Não</option>
+            </select>
+          </div>
+
+          <div class="health-question">
+            <label>Problemas respiratórios</label>
+            <select
+              name="problemasRespiratorios"
+              [(ngModel)]="historicoSaude.problemasRespiratorios">
+              <option value="">Selecione</option>
+              <option value="SIM">Sim</option>
+              <option value="NAO">Não</option>
+            </select>
+          </div>
+
+          <div class="health-question">
+            <label>Diabetes</label>
+            <select
+              name="diabetes"
+              [(ngModel)]="historicoSaude.diabetes">
+              <option value="">Selecione</option>
+              <option value="SIM">Sim</option>
+              <option value="NAO">Não</option>
+            </select>
+          </div>
+
+          <div class="health-question">
+            <label>AIDS</label>
+            <select
+              name="aids"
+              [(ngModel)]="historicoSaude.aids">
+              <option value="">Selecione</option>
+              <option value="SIM">Sim</option>
+              <option value="NAO">Não</option>
+            </select>
+          </div>
+
+          <div class="health-question">
+            <label>Hipertensão arterial</label>
+            <select
+              name="hipertensao"
+              [(ngModel)]="historicoSaude.hipertensao">
+              <option value="">Selecione</option>
+              <option value="SIM">Sim</option>
+              <option value="NAO">Não</option>
+            </select>
+          </div>
+
+          <div class="health-question">
+            <label>Possui outras doenças ou condições de saúde?</label>
+            <textarea
+              name="outrasDoencas"
+              [(ngModel)]="historicoSaude.outrasDoencas"
+              placeholder="Descreva, se houver..."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button
+              type="button"
+              class="secondary-button"
+              (click)="voltarEtapa()">
+              Voltar
+            </button>
+
+            <button
+              type="button"
+              (click)="salvarHistoricoSaude()"
+              [disabled]="salvando">
+              {{ salvando ? 'Salvando...' : 'Continuar' }}
+            </button>
+          </div>
+        </section>
+      }
+
+      <!-- ETAPAS 3 A 7: DOCUMENTOS -->
+
+      @if (etapaAtual >= 3 && etapaAtual <= 7) {
+        <section class="document-section">
+
+          <span class="section-label">
+            ETAPA {{ etapaAtual }}
+          </span>
+
+          @switch (etapaAtual) {
+
+            <!-- ETAPA 3: CONTRATO -->
+
+            @case (3) {
+              <article class="contract-document">
+
+                <header class="contract-header">
+                  <span class="contract-label">
+                    DOCUMENTO OFICIAL
+                  </span>
+
+                  <h2>
+                    CONTRATO DE PRESTAÇÃO DE SERVIÇOS ODONTOLÓGICOS
+                  </h2>
+
+                  <h3>
+                    CONTRATO DENTAL EM RESINA COMPOSTA
+                  </h3>
+
+                  <div class="contract-divider"></div>
+                </header>
+
+                <div class="contract-content">
+
+                  <p class="contract-intro">
+                    Pelo presente instrumento particular de contrato de
+                    prestação de serviços odontológicos, os contratantes,
+                    de um lado <strong>Dra. FABIANE ALMEIDA CINTRA FREIRE</strong>,
+                    inscrita no CRO/DF sob o nº 9980, portadora do RG nº
+                    3380524 SESP/DF, com consultório situado na QI-23,
+                    Bloco B, sala 105, Edifício TOP 23, Lago Sul-DF,
+                    adiante denominada <strong>CIRURGIÃ-DENTISTA</strong>;
+                    e de outro lado, o(a) contratante:
+                  </p>
+
+                  <div class="contract-patient-data">
+                    <p>
+                      <strong>Nome:</strong>
+                      {{ dadosCliente.nome || '________________________________' }}
+                    </p>
+
+                    <p>
+                      <strong>RG:</strong>
+                      {{ dadosCliente.rg || '________________' }}
+                    </p>
+
+                    <p>
+                      <strong>CPF:</strong>
+                      {{ dadosCliente.cpf || '________________' }}
+                    </p>
+
+                    <p>
+                      <strong>Endereço:</strong>
+                      {{ dadosCliente.logradouro || '________________' }},
+                      {{ dadosCliente.numero || '____' }}
+                      {{ dadosCliente.complemento }}
+                    </p>
+
+                    <p>
+                      <strong>Bairro:</strong>
+                      {{ dadosCliente.bairro || '________________' }}
+                    </p>
+
+                    <p>
+                      <strong>Cidade:</strong>
+                      {{ dadosCliente.cidade || '________________' }}
+                    </p>
+
+                    <p>
+                      <strong>Estado:</strong>
+                      {{ dadosCliente.estado || '____' }}
+                    </p>
+                  </div>
+
+                  <p>
+                    Doravante denominado(a) <strong>PACIENTE</strong>,
+                    têm entre si ajustado e acordado, na melhor forma
+                    do direito, o que segue.
+                  </p>
+
+                  <h3 class="contract-section-title">OBJETO</h3>
+
+                  <p>
+                    <strong>CLÁUSULA PRIMEIRA:</strong>
+                    Este contrato tem como objeto a prestação de serviços
+                    odontológicos (na área de Dentística), especificamente
+                    o procedimento com lentes de contato dental em resina
+                    composta, executado pela CIRURGIÃ-DENTISTA FABIANE
+                    ALMEIDA CINTRA FREIRE; com previsão de custos
+                    discriminada e autorização expressa para realizar
+                    o tratamento, que passam a integrar este contrato,
+                    conforme Consentimento Esclarecido anexo.
+                  </p>
+
+                  <h3 class="contract-section-title">
+                    PREÇO E PAGAMENTO DOS HONORÁRIOS
+                  </h3>
+
+                  <p>
+                    <strong>CLÁUSULA SEGUNDA:</strong>
+                    O valor total dos honorários profissionais relativos
+                    aos serviços odontológicos prestados é de
+
+                    <strong>
+                      {{ contrato.valor | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+                    </strong>,
+
+                    representando a parte autorizada do tratamento.
+                  </p>
+
+                  <p>
+                    <strong>§ 1º:</strong>
+                    O valor dos honorários, agora estipulado, poderá ser
+                    modificado mediante autorização prévia do(a) PACIENTE
+                    em caso de alteração do plano de tratamento.
+                  </p>
+
+                  <p>
+                    <strong>§ 2º:</strong>
+                    O plano de tratamento poderá sofrer alterações nos
+                    casos em que a própria ciência não tenha alcance para
+                    solucionar ou por qualquer motivo que inviabilize
+                    a sua execução.
+                  </p>
+
+                  <p>
+                    <strong>§ 2º:</strong>
+                    Será considerado abandono ao tratamento quando o(a)
+                    PACIENTE não comparecer às sessões, nos casos em que
+                    se exigir duas ou mais sessões, e não comunicar ou
+                    justificar à CIRURGIÃ-DENTISTA a falta no prazo
+                    máximo de 5 (cinco) dias.
+                  </p>
+
+                  <p>
+                    <strong>§ 3º:</strong>
+                    Ocorrendo a rescisão contratual por qualquer uma
+                    das partes, os honorários ficarão estabelecidos
+                    da seguinte maneira:
+                  </p>
+
+                  <p class="contract-item">
+                    I - Caso ocorra a rescisão por parte do(a) PACIENTE,
+                    apenas os tratamentos concluídos serão cobrados.
+                  </p>
+
+                  <p class="contract-item">
+                    II - Caso ocorra a rescisão por iniciativa da
+                    CIRURGIÃ-DENTISTA, apenas os tratamentos concluídos
+                    serão cobrados.
+                  </p>
+
+                  <p class="contract-item">
+                    III - Em qualquer caso de rescisão, a
+                    CIRURGIÃ-DENTISTA providenciará um relatório sobre
+                    a condição atual do paciente, de maneira a realizar
+                    o ajuste financeiro, com pagamento ou devolução
+                    do dinheiro, somente após o qual se considerará
+                    rescindido o presente contrato.
+                  </p>
+
+                  <p>
+                    <strong>§ 4º:</strong>
+                    O não cumprimento de qualquer das obrigações
+                    constantes deste contrato implicará, a critério
+                    da parte inocente, na rescisão contratual,
+                    obrigando-se a parte infratora ao pagamento
+                    da multa penal, convencionada em 30% (trinta
+                    por cento) do valor total dos honorários,
+                    além de ficar responsável por despesas
+                    comprovadamente pagas ou assumidas pela parte
+                    sem culpa, desde que ocasionadas por esta
+                    negociação. E, ainda, as custas relativas
+                    a procedimentos legais e honorários advocatícios.
+                  </p>
+
+                  <p>
+                    <strong>§ 5º:</strong>
+                    O pagamento da penalidade prevista no parágrafo
+                    anterior deverá acontecer no prazo máximo de
+                    30 (trinta) dias, contados a partir da rescisão
+                    contratual e notificação da parte.
+                  </p>
+
+                  <h3 class="contract-section-title">GARANTIAS</h3>
+
+                  <p>
+                    <strong>CLÁUSULA SEXTA:</strong>
+                    O(A) PACIENTE declara que foi devidamente
+                    informado(a) sobre os propósitos, riscos e
+                    alternativas de tratamento, bem como que
+                    a Odontologia não é uma ciência exata e que
+                    o prognóstico razoavelmente esperado, a partir
+                    do diagnóstico, poderá não se concretizar diante
+                    da resposta biológica do(a) PACIENTE e da própria
+                    limitação da ciência.
+                  </p>
+
+                  <p>
+                    <strong>§ 1º:</strong>
+                    São garantidas ao(à) PACIENTE a qualidade do
+                    serviço prestado e a assistência enquanto estiver
+                    com as lentes de contato. O(A) PACIENTE declara
+                    estar ciente de que a assistência e a manutenção
+                    não estão incluídas no preço dos honorários
+                    deste contrato, devendo pagar a quantia
+                    determinada pela CIRURGIÃ-DENTISTA no momento
+                    oportuno.
+                  </p>
+
+                  <p>
+                    <strong>§ 2º:</strong>
+                    O(A) PACIENTE declara estar ciente de que não
+                    possui garantia de fratura (quebra) nem de
+                    alteração de cor, já que depende do seu
+                    cuidado pessoal.
+                  </p>
+
+                  <p>
+                    <strong>§ 3º:</strong>
+                    O(A) PACIENTE deverá realizar a manutenção
+                    de 6 (seis) em 6 (seis) meses ou no máximo
+                    12 (doze) meses. Se não fizer neste período,
+                    a CIRURGIÃ-DENTISTA não se responsabilizará
+                    por eventuais danos causados exclusivamente
+                    pela negligência (falta de cuidado) do(a)
+                    PACIENTE.
+                  </p>
+
+                  <h3 class="contract-section-title">
+                    PRONTUÁRIO DO PACIENTE
+                  </h3>
+
+                  <p>
+                    <strong>CLÁUSULA DÉCIMA:</strong>
+                    A CIRURGIÃ-DENTISTA tem o dever de elaborar
+                    e manter atualizado o prontuário do(a) PACIENTE,
+                    sendo garantido seu acesso sempre que for
+                    solicitado, podendo receber o original do
+                    documento, mediante recibo discriminado
+                    de entrega.
+                  </p>
+
+                  <p>
+                    <strong>Parágrafo Único:</strong>
+                    Caso o(a) PACIENTE solicite sua documentação
+                    radiográfica e demais exames, a
+                    CIRURGIÃ-DENTISTA se compromete a lhe entregar
+                    os documentos originais, após sua duplicação
+                    para arquivo do consultório. Caso a
+                    CIRURGIÃ-DENTISTA tenha pagado pelos exames,
+                    o(a) paciente deverá pagar o preço da duplicação.
+                  </p>
+
+                  <h3 class="contract-section-title">FORO</h3>
+
+                  <p>
+                    <strong>CLÁUSULA DÉCIMA PRIMEIRA:</strong>
+                    As partes elegem o foro da Comarca de Goiânia/GO
+                    para dirimir qualquer controvérsia decorrente
+                    deste contrato.
+                  </p>
+
+                  <p>
+                    E, por estarem justas, cientes e de acordo com
+                    todas as cláusulas e condições, as partes assinam
+                    este instrumento em 02 (duas) vias de igual teor,
+                    na presença de duas testemunhas, para que produza
+                    todos os efeitos legais.
+                  </p>
+
+                  <div class="contract-date">
+                    Brasília, {{ hoje | date:'dd/MM/yyyy' }}.
+                  </div>
+
+                  <div class="electronic-signature-notice">
+
+                    <div class="signature-icon">✓</div>
+
+                    <h3>Assinatura eletrônica</h3>
+
+                    <p>
+                      Este contrato será encaminhado para assinatura eletrônica.
+                    </p>
+
+                    <p>
+                      O(a) paciente receberá as instruções necessárias para
+                      confirmar sua identidade e concluir a assinatura por
+                      meio de uma plataforma especializada.
+                    </p>
+
+                    <div class="signature-parties">
+
+                      <div>
+                        <strong>PACIENTE</strong>
+                        <span>
+                          {{ dadosCliente.nome || 'Nome não informado' }}
+                        </span>
+                        <small>Assinatura eletrônica pendente</small>
+                      </div>
+
+                      <div>
+                        <strong>CIRURGIÃ-DENTISTA</strong>
+                        <span>Dra. Fabiane Almeida Cintra Freire</span>
+                        <small>CRO/DF nº 9980</small>
+                      </div>
+
+                    </div>
+
+                    <p class="signature-pending-note">
+                      A assinatura eletrônica será habilitada após a
+                      integração da plataforma de assinatura.
+                    </p>
+
+                  </div>
+
+                  <div class="contract-witnesses">
+                    <p>1. Testemunha: ______________________________</p>
+                    <p>CPF: _______________________________________</p>
+                    <p>2. Testemunha: ______________________________</p>
+                    <p>CPF: _______________________________________</p>
+                  </div>
+
+                </div>
+              </article>
+            }
+
+            <!-- ETAPA 4: CARTA DE INFORMAÇÃO -->
+
+            @case (4) {
+              <article class="contract-document">
+
+                <header class="contract-header">
+                  <span class="contract-label">
+                    DOCUMENTO INFORMATIVO
+                  </span>
+
+                  <h2>CARTA DE INFORMAÇÃO AO PACIENTE</h2>
+
+                  <h3>LENTES DE CONTATO EM RESINA COMPOSTA</h3>
+
+                  <div class="contract-divider"></div>
+                </header>
+
+                <div class="contract-content">
+
+                  <p class="contract-intro">
+                    Prezado(a) paciente, esta carta tem como objetivo
+                    apresentar informações importantes sobre o procedimento
+                    de lentes de contato em resina composta, seus cuidados,
+                    limitações e manutenção.
+                  </p>
+
+                  <h3 class="contract-section-title">
+                    1. SOBRE O PROCEDIMENTO
+                  </h3>
+
+                  <p>
+                    As lentes de contato em resina composta são laminados
+                    estéticos confeccionados diretamente sobre a superfície
+                    visível dos dentes, com a finalidade de modificar sua
+                    aparência. Elas não recobrem, necessariamente, as
+                    superfícies linguais e oclusais.
+                  </p>
+
+                  <p>
+                    O procedimento geralmente é realizado em uma única sessão,
+                    por meio da escultura individual de cada dente.
+                  </p>
+
+                  <p>
+                    O tratamento pode ser indicado para alterações de cor,
+                    formato, alinhamento e tamanho dos dentes, bem como para
+                    fechamento de espaços entre eles, conhecidos como
+                    diastemas.
+                  </p>
+
+                  <p>
+                    A indicação depende de avaliação individual. A presença
+                    de higiene bucal inadequada pode contraindicar a
+                    realização do procedimento.
+                  </p>
+
+                  <h3 class="contract-section-title">
+                    2. DESGASTE DENTÁRIO
+                  </h3>
+
+                  <p>
+                    Na maioria dos casos, o procedimento pode ser realizado
+                    sem desgaste significativo da estrutura dental.
+                    Entretanto, em situações específicas, como dentes
+                    escurecidos após tratamento de canal ou dentes com
+                    desalinhamento, podem ser necessários pequenos ajustes
+                    para alcançar o resultado planejado.
+                  </p>
+
+                  <p>
+                    Quando necessário, a profissional explicará previamente
+                    os ajustes indicados para o caso.
+                  </p>
+
+                  <h3 class="contract-section-title">
+                    3. RESPONSABILIDADES DA CIRURGIÃ-DENTISTA
+                  </h3>
+
+                  <p>A profissional compromete-se a:</p>
+
+                  <ul>
+                    <li>Avaliar corretamente a indicação do procedimento;</li>
+                    <li>Seguir os protocolos clínicos adequados;</li>
+                    <li>Explicar os resultados esperados e as limitações do tratamento;</li>
+                    <li>Orientar sobre vantagens, desvantagens e cuidados necessários;</li>
+                    <li>Fornecer orientações relacionadas à saúde bucal e à manutenção.</li>
+                  </ul>
+
+                  <h3 class="contract-section-title">
+                    4. RESPONSABILIDADES DO(A) PACIENTE
+                  </h3>
+
+                  <p>O(a) paciente deverá:</p>
+
+                  <ul>
+                    <li>Seguir as orientações fornecidas pela profissional;</li>
+                    <li>Comunicar qualquer desconforto ou alteração percebida;</li>
+                    <li>Informar sobre bruxismo, doenças periodontais e hábitos alimentares;</li>
+                    <li>Evitar morder tampas de caneta, unhas, caroços de pipoca e objetos duros;</li>
+                    <li>Não utilizar os dentes para abrir embalagens ou garrafas;</li>
+                    <li>Evitar rasgar alimentos utilizando os dentes anteriores.</li>
+                  </ul>
+
+                  <h3 class="contract-section-title">5. HIGIENE BUCAL</h3>
+
+                  <p>
+                    Para preservar a saúde bucal e contribuir para a
+                    conservação das restaurações, recomenda-se:
+                  </p>
+
+                  <ul>
+                    <li>Utilizar fio dental após as refeições;</li>
+                    <li>Realizar escovação dentária três vezes ao dia;</li>
+                    <li>Manter os cuidados de higiene orientados pela profissional.</li>
+                  </ul>
+
+                  <p>
+                    A ausência de uso do fio dental pode favorecer o acúmulo
+                    de resíduos entre os dentes, inflamação gengival e
+                    alterações estéticas na região.
+                  </p>
+
+                  <h3 class="contract-section-title">
+                    6. CUIDADOS COM A ALIMENTAÇÃO NOS PRIMEIROS DIAS
+                  </h3>
+
+                  <p>
+                    Nos primeiros três dias após o procedimento, recomenda-se
+                    evitar alimentos e bebidas com pigmentação intensa, como:
+                  </p>
+
+                  <ul>
+                    <li>Café;</li>
+                    <li>Refrigerantes escuros, como Coca-Cola;</li>
+                    <li>Açaí;</li>
+                    <li>Cúrcuma;</li>
+                    <li>Vinho;</li>
+                    <li>Suco de uva;</li>
+                    <li>Outros alimentos com pigmentos intensos.</li>
+                  </ul>
+
+                  <p>
+                    Esse cuidado é recomendado durante o período inicial de
+                    estabilização da cor da resina composta.
+                  </p>
+
+                  <h3 class="contract-section-title">7. MANUTENÇÃO</h3>
+
+                  <p>
+                    A manutenção periódica é importante para acompanhar as
+                    condições das restaurações e realizar os cuidados
+                    necessários.
+                  </p>
+
+                  <ul>
+                    <li>Pacientes não fumantes: manutenção a cada 6 meses;</li>
+                    <li>Pacientes fumantes: manutenção a cada 4 meses.</li>
+                  </ul>
+
+                  <p>
+                    O valor informado para a manutenção é de
+                    <strong>R$ 350,00</strong>, podendo sofrer alterações
+                    sem aviso prévio.
+                  </p>
+
+                  <h3 class="contract-section-title">8. GARANTIA E REPAROS</h3>
+
+                  <p>
+                    A clínica oferece o prazo de um mês de garantia para
+                    ajustes e intercorrências relacionadas à quebra das
+                    restaurações, prestando assistência ao(à) paciente.
+                  </p>
+
+                  <p>
+                    A garantia não contempla danos decorrentes de força
+                    excessiva, hábitos inadequados ou utilização dos dentes
+                    para atividades diferentes de sua função natural.
+                  </p>
+
+                  <p>
+                    Após o prazo de garantia, o valor informado para reparo
+                    é de <strong>R$ 250,00 por lente</strong>, podendo
+                    sofrer alterações sem aviso prévio.
+                  </p>
+
+                  <h3 class="contract-section-title">
+                    9. COLORAÇÃO E RESULTADO ESTÉTICO
+                  </h3>
+
+                  <p>
+                    A manutenção periódica não tem como finalidade alterar
+                    a cor das lentes ou realizar o clareamento dos dentes.
+                    A conservação da aparência depende também dos hábitos
+                    alimentares e da higiene bucal.
+                  </p>
+
+                  <p>
+                    A adoção dos cuidados recomendados contribui para
+                    preservar a aparência das restaurações ao longo do tempo.
+                  </p>
+
+                  <div class="document-footer">
+                    <p>
+                      Em caso de dúvidas, procure a profissional responsável
+                      pelo seu tratamento para receber orientações.
+                    </p>
+
+                    <strong>Dra. Fabiane Almeida Cintra Freire</strong>
+                    <span>CRO/DF nº 9980</span>
+                  </div>
+
+                </div>
+              </article>
+            }
+                        <!-- ETAPA 5: TERMO DE CONSENTIMENTO -->
+
+            @case (5) {
+              <article class="contract-document">
+
+                <header class="contract-header">
+                  <span class="contract-label">
+                    DOCUMENTO DE CONSENTIMENTO
+                  </span>
+
+                  <h2>TERMO DE CONSENTIMENTO</h2>
+
+                  <h3>
+                    LENTES DE CONTATO DENTAL EM RESINA COMPOSTA
+                  </h3>
+
+                  <div class="contract-divider"></div>
+                </header>
+
+                <div class="contract-content">
+
+                  <p class="contract-intro">
+                    Pelo presente termo, o(a) paciente identificado(a)
+                    abaixo declara estar ciente das informações apresentadas
+                    e manifesta seu consentimento para a realização do
+                    tratamento odontológico com lentes de contato dental
+                    em resina composta.
+                  </p>
+
+                  <div class="contract-patient-data">
+
+                    <p>
+                      <strong>Nome completo:</strong>
+                      {{ dadosCliente.nome || '________________________________' }}
+                    </p>
+
+                    <p>
+                      <strong>RG:</strong>
+                      {{ dadosCliente.rg || '________________________' }}
+                    </p>
+
+                    <p>
+                      <strong>CPF:</strong>
+                      {{ dadosCliente.cpf || '________________________' }}
+                    </p>
+
+                  </div>
+
+                  <h3 class="contract-section-title">
+                    1. CIÊNCIA SOBRE O TRATAMENTO
+                  </h3>
+
+                  <p>
+                    Declaro que recebi as informações necessárias sobre o
+                    tratamento com lentes de contato dental em resina
+                    composta, incluindo suas características, possibilidades
+                    estéticas, limitações e cuidados necessários.
+                  </p>
+
+                  <p>
+                    Declaro também que tive a oportunidade de esclarecer
+                    minhas dúvidas com a CIRURGIÃ-DENTISTA antes da
+                    realização do procedimento.
+                  </p>
+
+                  <h3 class="contract-section-title">
+                    2. ESCOLHA DA COR
+                  </h3>
+
+                  <p>
+                    Declaro estar ciente de que a escolha da cor das lentes
+                    de contato dental é realizada por mim, paciente,
+                    durante as consultas e com a orientação da profissional.
+                  </p>
+
+                  <p>
+                    Reconheço que a escolha da cor faz parte das decisões
+                    estéticas do tratamento e que devo manifestar minha
+                    preferência antes da execução do procedimento.
+                  </p>
+
+                  <h3 class="contract-section-title">
+                    3. ALTERAÇÕES APÓS A EXECUÇÃO
+                  </h3>
+
+                  <p>
+                    Estou ciente de que, após a escolha da cor e a execução
+                    do procedimento, qualquer solicitação de alteração
+                    poderá exigir a realização de um novo procedimento,
+                    com custos adicionais.
+                  </p>
+
+                  <p>
+                    Dessa forma, comprometo-me a avaliar e confirmar
+                    minhas escolhas antes da execução do tratamento.
+                  </p>
+
+                  <h3 class="contract-section-title">
+                    4. DECLARAÇÃO DE CONSENTIMENTO
+                  </h3>
+
+                  <p>
+                    Declaro que li e compreendi as informações deste termo,
+                    que tive a oportunidade de esclarecer minhas dúvidas
+                    e que estou de acordo com as condições aqui apresentadas.
+                  </p>
+
+                  <p>
+                    Manifesto, de forma livre e consciente, meu consentimento
+                    para a realização do tratamento proposto, conforme
+                    planejamento e orientações da CIRURGIÃ-DENTISTA.
+                  </p>
+
+                  <div class="contract-date">
+                    Brasília, {{ hoje | date:'dd/MM/yyyy' }}.
+                  </div>
+
+                  <div class="electronic-signature-notice">
+
+                    <div class="signature-icon">
+                      ✓
+                    </div>
+
+                    <h3>Assinatura eletrônica</h3>
+
+                    <p>
+                      Este termo será encaminhado para assinatura eletrônica,
+                      juntamente com os demais documentos do atendimento.
+                    </p>
+
+                    <div class="signature-parties">
+
+                      <div>
+                        <strong>PACIENTE</strong>
+
+                        <span>
+                          {{ dadosCliente.nome || 'Nome não informado' }}
+                        </span>
+
+                        <small>Assinatura eletrônica pendente</small>
+                      </div>
+
+                      <div>
+                        <strong>CIRURGIÃ-DENTISTA</strong>
+
+                        <span>Dra. Fabiane Almeida Cintra Freire</span>
+
+                        <small>CRO/DF nº 9980</small>
+                      </div>
+
+                    </div>
+
+                    <p class="signature-pending-note">
+                      A assinatura eletrônica será habilitada após a
+                      integração da plataforma de assinatura.
+                    </p>
+
+                  </div>
+
+                </div>
+              </article>
+            }
+
+            <!-- ETAPA 6: AUTORIZAÇÃO DE USO DE IMAGEM -->
+
+            @case (6) {
+              <article class="contract-document">
+
+                <header class="contract-header">
+                  <span class="contract-label">
+                    TERMO DE AUTORIZAÇÃO
+                  </span>
+
+                  <h2>
+                    AUTORIZAÇÃO DE USO DE IMAGEM
+                  </h2>
+
+                  <h3>
+                    CONSENTIMENTO LIVRE E ESCLARECIDO
+                  </h3>
+
+                  <div class="contract-divider"></div>
+                </header>
+
+                <div class="contract-content">
+
+                  <p class="contract-intro">
+                    Pelo presente instrumento, o(a) paciente identificado(a)
+                    abaixo declara estar ciente das condições relacionadas
+                    à utilização de sua imagem e manifesta sua decisão
+                    livre e voluntária.
+                  </p>
+
+                  <div class="contract-patient-data">
+
+                    <p>
+                      <strong>Nome completo:</strong>
+                      {{ dadosCliente.nome || '________________________________' }}
+                    </p>
+
+                    <p>
+                      <strong>RG:</strong>
+                      {{ dadosCliente.rg || '________________________' }}
+                    </p>
+
+                    <p>
+                      <strong>CPF:</strong>
+                      {{ dadosCliente.cpf || '________________________' }}
+                    </p>
+
+                  </div>
+
+                  <h3 class="contract-section-title">
+                    1. FINALIDADE DA AUTORIZAÇÃO
+                  </h3>
+
+                  <p>
+                    Autorizo, de forma gratuita, a utilização de fotografias,
+                    vídeos e demais registros de imagem realizados durante
+                    meu atendimento odontológico pela CIRURGIÃ-DENTISTA
+                    Dra. Fabiane Almeida Cintra Freire, CRO/DF nº 9980.
+                  </p>
+
+                  <p>
+                    A utilização poderá ocorrer para as seguintes finalidades:
+                  </p>
+
+                  <ul>
+                    <li>
+                      Divulgação em materiais impressos e institucionais
+                      da clínica;
+                    </li>
+
+                    <li>
+                      Publicações em redes sociais e canais digitais
+                      profissionais;
+                    </li>
+
+                    <li>
+                      Apresentações de trabalhos científicos;
+                    </li>
+
+                    <li>
+                      Participação em congressos, cursos e eventos
+                      odontológicos;
+                    </li>
+
+                    <li>
+                      Apresentação de casos clínicos e divulgação
+                      profissional dos resultados dos tratamentos;
+                    </li>
+
+                    <li>
+                      Materiais de divulgação institucional e publicitária
+                      relacionados à atividade odontológica.
+                    </li>
+                  </ul>
+
+                  <h3 class="contract-section-title">
+                    2. GRATUIDADE E UTILIZAÇÃO
+                  </h3>
+
+                  <p>
+                    A autorização, quando concedida, será gratuita, não
+                    gerando qualquer pagamento, remuneração ou compensação
+                    financeira ao(à) paciente.
+                  </p>
+
+                  <p>
+                    A utilização poderá envolver diferentes formatos,
+                    meios de comunicação, publicações e reproduções,
+                    respeitadas as finalidades informadas neste documento
+                    e os limites legais e éticos aplicáveis.
+                  </p>
+
+                  <h3 class="contract-section-title">
+                    3. IDENTIFICAÇÃO E PRIVACIDADE
+                  </h3>
+
+                  <p>
+                    Estou ciente de que os registros utilizados poderão
+                    representar minha condição clínica e os resultados
+                    específicos do meu tratamento.
+                  </p>
+
+                  <p>
+                    A utilização da imagem deverá respeitar minha dignidade,
+                    privacidade e os direitos relacionados aos meus dados
+                    pessoais, observando a legislação aplicável.
+                  </p>
+
+                  <p>
+                    A autorização não permite a utilização da minha imagem
+                    de maneira descontextualizada ou que possa causar
+                    constrangimento ou prejuízo à minha honra.
+                  </p>
+
+                  <h3 class="contract-section-title">
+                    4. CARÁTER VOLUNTÁRIO
+                  </h3>
+
+                  <p>
+                    Declaro estar ciente de que esta autorização é
+                    inteiramente opcional.
+                  </p>
+
+                  <p>
+                    Minha decisão de autorizar ou não autorizar o uso
+                    da imagem não interfere na realização do tratamento,
+                    na qualidade do atendimento ou na relação profissional
+                    com a CIRURGIÃ-DENTISTA.
+                  </p>
+
+                  <p>
+                    Também estou ciente de que poderei solicitar informações
+                    sobre a utilização dos registros e exercer os direitos
+                    previstos na legislação aplicável.
+                  </p>
+
+                  <h3 class="contract-section-title">
+                    5. DECLARAÇÃO FINAL
+                  </h3>
+
+                  <p>
+                    Declaro que li e compreendi as informações deste
+                    documento, que tive a oportunidade de esclarecer
+                    minhas dúvidas e que minha decisão será manifestada
+                    livremente por meio da opção abaixo.
+                  </p>
+
+                  <div class="contract-divider"></div>
+
+                  <h3 class="contract-section-title">
+                    MANIFESTAÇÃO DO(A) PACIENTE
+                  </h3>
+
+                  <p>
+                    Selecione uma das opções:
+                  </p>
+
+                  <div class="image-authorization-options">
+
+                    <label class="authorization-option">
+                      <input
+                        type="radio"
+                        name="autorizacaoImagem"
+                        value="SIM"
+                        [(ngModel)]="historicoSaude.autorizacaoImagem">
+
+                      <span>
+                        <strong>EU AUTORIZO</strong>
+
+                        <small>
+                          Autorizo a utilização da minha imagem
+                          conforme as condições apresentadas neste documento.
+                        </small>
+                      </span>
+                    </label>
+
+                    <label class="authorization-option">
+                      <input
+                        type="radio"
+                        name="autorizacaoImagem"
+                        value="NAO"
+                        [(ngModel)]="historicoSaude.autorizacaoImagem">
+
+                      <span>
+                        <strong>EU NÃO AUTORIZO</strong>
+
+                        <small>
+                          Não autorizo a utilização da minha imagem.
+                          Minha decisão não impedirá a continuidade
+                          do atendimento.
+                        </small>
+                      </span>
+                    </label>
+
+                  </div>
+
+                  <div class="contract-date">
+                    Brasília, {{ hoje | date:'dd/MM/yyyy' }}.
+                  </div>
+
+                  <div class="electronic-signature-notice">
+
+                    <div class="signature-icon">
+                      ✓
+                    </div>
+
+                    <h3>Assinatura eletrônica</h3>
+
+                    <p>
+                      A manifestação de vontade será registrada junto
+                      aos demais documentos do atendimento e encaminhada
+                      para assinatura eletrônica.
+                    </p>
+
+                    <div class="signature-parties">
+
+                      <div>
+                        <strong>PACIENTE</strong>
+
+                        <span>
+                          {{ dadosCliente.nome || 'Nome não informado' }}
+                        </span>
+
+                        <small>Assinatura eletrônica pendente</small>
+                      </div>
+
+                      <div>
+                        <strong>CIRURGIÃ-DENTISTA</strong>
+
+                        <span>Dra. Fabiane Almeida Cintra Freire</span>
+
+                        <small>CRO/DF nº 9980</small>
+                      </div>
+
+                    </div>
+
+                    <p class="signature-pending-note">
+                      A assinatura eletrônica será habilitada após
+                      a integração da plataforma de assinatura.
+                    </p>
+
+                  </div>
+
+                </div>
+              </article>
+            }
+
+            <!-- ETAPA 7: INSTRUÇÕES PÓS-LENTES -->
+
+            @case (7) {
+              <article class="contract-document">
+
+                <header class="contract-header">
+                  <span class="contract-label">
+                    ORIENTAÇÕES AO PACIENTE
+                  </span>
+
+                  <h2>
+                    INSTRUÇÕES E CUIDADOS APÓS A REALIZAÇÃO
+                    DAS LENTES DE CONTATO EM RESINA
+                  </h2>
+
+                  <h3>
+                    DRA. FABIANE CINTRA — ODONTOLOGIA ESTÉTICA
+                  </h3>
+
+                  <div class="contract-divider"></div>
+                </header>
+
+                <div class="contract-content">
+
+                  <p class="contract-intro">
+                    Para preservar a estética, a qualidade e a durabilidade
+                    das suas lentes de contato em resina composta, é
+                    fundamental seguir as orientações abaixo.
+                  </p>
+
+                  <h3 class="contract-section-title">
+                    1. CUIDADOS COM A ALIMENTAÇÃO
+                  </h3>
+
+                  <p>
+                    Nos primeiros 3 (três) dias após o procedimento,
+                    recomendamos evitar alimentos e bebidas com pigmentação
+                    intensa, pois a resina passa por um processo de
+                    estabilização da cor.
+                  </p>
+
+                  <p>Evite, principalmente:</p>
+
+                  <ul>
+                    <li>Café;</li>
+                    <li>Refrigerantes escuros, como Coca-Cola;</li>
+                    <li>Açaí;</li>
+                    <li>Vinho tinto;</li>
+                    <li>Suco de uva;</li>
+                    <li>Alimentos com cúrcuma e outros pigmentos fortes.</li>
+                  </ul>
+
+                  <h3 class="contract-section-title">
+                    2. HIGIENE BUCAL
+                  </h3>
+
+                  <p>
+                    A higiene bucal adequada é indispensável para a
+                    conservação das lentes e para a saúde dos dentes e
+                    gengivas.
+                  </p>
+
+                  <ul>
+                    <li>Escove os dentes pelo menos 3 (três) vezes ao dia;</li>
+                    <li>Utilize fio dental após as refeições;</li>
+                    <li>
+                      Mantenha acompanhamento odontológico periódico;
+                    </li>
+                    <li>
+                      Evite acumular resíduos alimentares entre os dentes.
+                    </li>
+                  </ul>
+
+                  <p>
+                    A ausência de higiene adequada, especialmente do uso
+                    do fio dental, pode favorecer inflamações gengivais,
+                    acúmulo de resíduos e alterações na aparência dos
+                    dentes.
+                  </p>
+
+                  <h3 class="contract-section-title">
+                    3. CUIDADOS PARA EVITAR FRATURAS
+                  </h3>
+
+                  <p>
+                    As lentes de resina exigem alguns cuidados durante
+                    a alimentação e nas atividades do dia a dia.
+                    Evite utilizar os dentes para:
+                  </p>
+
+                  <ul>
+                    <li>Roer unhas;</li>
+                    <li>Morder canetas ou objetos rígidos;</li>
+                    <li>Abrir embalagens;</li>
+                    <li>Abrir garrafas;</li>
+                    <li>Morder balas muito duras ou alimentos rígidos;</li>
+                    <li>
+                      Morder diretamente alimentos muito resistentes
+                      com os dentes da frente.
+                    </li>
+                  </ul>
+
+                  <p>
+                    Ao consumir alimentos mais duros, procure utilizar
+                    os dentes posteriores, respeitando sempre os limites
+                    de sua mastigação.
+                  </p>
+
+                  <h3 class="contract-section-title">
+                    4. MANUTENÇÃO PERIÓDICA
+                  </h3>
+
+                  <p>
+                    A manutenção profissional é importante para preservar
+                    o acabamento, o brilho e a qualidade estética das
+                    lentes de resina.
+                  </p>
+
+                  <p>Recomendamos os seguintes intervalos:</p>
+
+                  <ul>
+                    <li>
+                      Pacientes não fumantes: manutenção a cada
+                      6 (seis) meses.
+                    </li>
+
+                    <li>
+                      Pacientes fumantes: manutenção a cada
+                      4 (quatro) meses.
+                    </li>
+                  </ul>
+
+                  <p>
+                    O valor informado para a manutenção é de
+                    <strong>R$ 350,00</strong>, podendo sofrer alterações
+                    sem aviso prévio.
+                  </p>
+
+                  <p>
+                    A manutenção tem como objetivo conservar o acabamento
+                    e o brilho da resina. Ela não tem a finalidade de
+                    alterar a cor das lentes ou realizar clareamento dental.
+                  </p>
+
+                  <h3 class="contract-section-title">
+                    5. GARANTIA E ASSISTÊNCIA
+                  </h3>
+
+                  <p>
+                    A clínica oferece o prazo de garantia de
+                    <strong>1 (um) mês</strong> para ajustes e eventuais
+                    quebras, conforme as condições estabelecidas no
+                    contrato de prestação de serviços.
+                  </p>
+
+                  <p>
+                    A garantia não contempla danos decorrentes de
+                    utilização inadequada, força excessiva ou hábitos
+                    prejudiciais à conservação das lentes.
+                  </p>
+
+                  <p>
+                    Após o período de garantia, o valor informado para
+                    reparo é de <strong>R$ 250,00 por lente</strong>,
+                    podendo sofrer alterações sem aviso prévio.
+                  </p>
+
+                  <h3 class="contract-section-title">
+                    6. CONSIDERAÇÕES IMPORTANTES
+                  </h3>
+
+                  <p>
+                    A durabilidade das lentes depende de diversos fatores,
+                    incluindo os hábitos do paciente, a higiene bucal,
+                    a alimentação e a realização das manutenções
+                    recomendadas.
+                  </p>
+
+                  <p>
+                    O acompanhamento periódico permite avaliar as
+                    condições das lentes e identificar a necessidade
+                    de eventuais ajustes.
+                  </p>
+
+                  <p>
+                    Em caso de desconforto, alteração ou fratura,
+                    entre em contato com a clínica para receber
+                    orientação profissional.
+                  </p>
+
+                  <div class="contract-date">
+                    Brasília, {{ hoje | date:'dd/MM/yyyy' }}.
+                  </div>
+
+                  <div class="electronic-signature-notice">
+
+                    <div class="signature-icon">
+                      ✓
+                    </div>
+
+                    <h3>Assinatura eletrônica</h3>
+
+                    <p>
+                      A confirmação e assinatura eletrônica deste
+                      documento serão realizadas por meio da plataforma
+                      de assinatura digital, após sua integração ao
+                      sistema.
+                    </p>
+
+                    <div class="signature-parties">
+
+                      <div>
+                        <strong>PACIENTE</strong>
+
+                        <span>
+                          {{ dadosCliente.nome || 'Nome não informado' }}
+                        </span>
+
+                        <small>Assinatura eletrônica pendente</small>
+                      </div>
+
+                      <div>
+                        <strong>CIRURGIÃ-DENTISTA</strong>
+
+                        <span>
+                          Dra. Fabiane Almeida Cintra Freire
+                        </span>
+
+                        <small>CRO/DF nº 9980</small>
+                      </div>
+
+                    </div>
+
+                    <p class="signature-pending-note">
+                      A assinatura eletrônica será habilitada após
+                      a integração da plataforma de assinatura.
+                    </p>
+
+                  </div>
+
+                </div>
+              </article>
+            }
+
+          }
+
+          <!-- NAVEGAÇÃO ENTRE AS ETAPAS -->
+
+          <div class="form-actions">
+
+            <button
+              type="button"
+              class="secondary-button"
+              (click)="voltarEtapa()">
+              Voltar
+            </button>
+
+            @if (etapaAtual < totalEtapas) {
+              <button
+                type="button"
+                (click)="etapaAtual === 6 ? salvarAutorizacaoImagem() : avancarEtapa()"
+                [disabled]="salvando">
+
+                {{ salvando ? 'Salvando...' : 'Continuar' }}
+
+              </button>
+            } @else {
+              <button
+                type="button"
+                (click)="finalizarAtendimento()">
+
+                Finalizar atendimento
+
+              </button>
+            }
+
+          </div>
+
+        </section>
+      }
+
+    </main>
+  }
+
+  <footer class="page-footer">
+    <p>DRA. FABIANE CINTRA — ODONTOLOGIA ESTÉTICA</p>
+  </footer>
+
+</div>

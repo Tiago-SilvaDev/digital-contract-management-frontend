@@ -1,0 +1,748 @@
+<div class="admin-container">
+
+  <aside class="sidebar">
+
+    <div class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2 22 8 12 22 2 8 12 2Z"/>
+          <path d="M2 8h20"/>
+          <path d="m8 8 4 14 4-14"/>
+          <path d="m8 2 4 6 4-6"/>
+        </svg>
+      </div>
+
+      <div>
+        <h2>Dra. Fabiane Cintra</h2>
+        <span>ÁREA ADMINISTRATIVA</span>
+      </div>
+    </div>
+
+    <!-- MENU LATERAL -->
+    <nav class="menu">
+
+      <span class="menu-label">MENU PRINCIPAL</span>
+
+      <button
+        type="button"
+        class="menu-item"
+        [class.active]="secaoAtiva === 'inicio'"
+        (click)="navegarPara('inicio')">
+        <span>⌂</span>
+        Visão geral
+      </button>
+
+      <button
+        type="button"
+        class="menu-item"
+        [class.active]="secaoAtiva === 'clientes'"
+        (click)="navegarPara('clientes')">
+        <span>♙</span>
+        Clientes
+      </button>
+
+      <button
+        type="button"
+        class="menu-item"
+        [class.active]="secaoAtiva === 'contratos'"
+        (click)="navegarPara('contratos')">
+        <span>▤</span>
+        Contratos
+      </button>
+
+      <a
+        routerLink="/criar-contrato"
+        class="menu-item">
+        <span>＋</span>
+        Criar contrato
+      </a>
+
+      <button
+        type="button"
+        class="menu-item"
+        [class.active]="secaoAtiva === 'documentos'"
+        (click)="navegarPara('documentos')">
+        <span>▧</span>
+        Documentos
+      </button>
+
+    </nav>
+
+    <div class="sidebar-footer">
+
+      <div class="admin-avatar">A</div>
+
+      <div class="admin-info">
+        <strong>Administradora</strong>
+        <span>Área administrativa</span>
+      </div>
+
+      <!-- BOTÃO SAIR -->
+      <button
+        type="button"
+        class="logout-button"
+        title="Sair"
+        (click)="sair()">
+        ↪
+      </button>
+
+    </div>
+
+  </aside>
+
+  <main class="main-content" id="inicio">
+
+    <!-- CABEÇALHO -->
+    <header class="topbar">
+
+      <div>
+        <span class="breadcrumb">Painel / Visão geral</span>
+        <h1>Visão geral</h1>
+      </div>
+
+      <div class="topbar-right">
+        <span class="today">Painel administrativo</span>
+        <div class="profile-avatar">A</div>
+      </div>
+
+    </header>
+
+    <!-- BOAS-VINDAS -->
+    <section class="welcome">
+
+      <div>
+        <span class="welcome-label">BEM-VINDA À PLATAFORMA</span>
+
+        <h2>Gestão organizada, em um só lugar.</h2>
+
+        <p>
+          Acompanhe clientes, contratos e documentos da clínica
+          através do painel administrativo.
+        </p>
+      </div>
+
+      <div class="welcome-decoration">
+        <svg viewBox="0 0 100 100" fill="none" stroke="currentColor"
+          stroke-width="1.2">
+          <path d="M50 5 95 30 50 95 5 30 50 5Z"/>
+          <path d="M5 30h90"/>
+          <path d="m30 30 20 65 20-65"/>
+          <path d="m30 5 20 25L70 5"/>
+        </svg>
+      </div>
+
+    </section>
+
+    <!-- ESTATÍSTICAS -->
+    <section class="statistics" id="clientes">
+
+      <article class="stat-card">
+
+        <div class="stat-top">
+          <span>Clientes vinculados</span>
+          <div class="stat-icon">♙</div>
+        </div>
+
+        <strong>{{ totalClientes }}</strong>
+
+        <small>Clientes associados aos contratos</small>
+
+      </article>
+
+      <article class="stat-card">
+
+        <div class="stat-top">
+          <span>Contratos pendentes</span>
+          <div class="stat-icon">◷</div>
+        </div>
+
+        <strong>{{ contratosPendentes }}</strong>
+
+        <small>Aguardando preenchimento</small>
+
+      </article>
+
+      <article class="stat-card">
+
+        <div class="stat-top">
+          <span>Dados preenchidos</span>
+          <div class="stat-icon">✓</div>
+        </div>
+
+        <strong>{{ contratosComDadosPreenchidos }}</strong>
+
+        <small>Preenchimento realizado</small>
+
+      </article>
+
+      <article class="stat-card">
+
+        <div class="stat-top">
+          <span>Contratos cancelados</span>
+          <div class="stat-icon">×</div>
+        </div>
+
+        <strong>{{ contratosCancelados }}</strong>
+
+        <small>Contratos cancelados</small>
+
+      </article>
+
+    </section>
+
+    <!-- CONTRATOS RECENTES -->
+    <section class="recent-section" id="contratos">
+
+      <div class="section-header">
+
+        <div>
+          <h2>Contratos recentes</h2>
+          <p>Acompanhe os últimos contratos cadastrados na clínica.</p>
+        </div>
+
+        <button
+          type="button"
+          class="refresh-button"
+          (click)="buscarContratos()"
+          [disabled]="carregando">
+          ↻ Atualizar
+        </button>
+
+      </div>
+
+      @if (carregando) {
+
+        <div class="message">
+          Carregando contratos...
+        </div>
+
+      }
+
+      @if (erro) {
+
+        <div class="error-message">
+          {{ erro }}
+        </div>
+
+      }
+
+      @if (!carregando && !erro && contratosRecentes.length === 0) {
+
+        <div class="empty-message">
+          <span>▤</span>
+          <strong>Nenhum contrato encontrado</strong>
+          <p>Os contratos cadastrados aparecerão aqui.</p>
+        </div>
+
+      }
+
+      @if (!carregando && !erro && contratosRecentes.length > 0) {
+
+        <div class="table-container">
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>CLIENTE</th>
+                <th>TELEFONE</th>
+                <th>VALOR</th>
+                <th>DATA</th>
+                <th>STATUS DO CONTRATO</th>
+                <th>STATUS DA ASSINATURA</th>
+                <th>AÇÕES</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              @for (contrato of contratosFiltrados; track contrato.id) {
+
+                <tr>
+
+                  <td>
+                    <strong>{{ obterNomeCliente(contrato) }}</strong>
+                  </td>
+
+                  <td>
+                    {{ obterTelefone(contrato) }}
+                  </td>
+
+                  <td>
+                    {{ contrato.valor != null
+                      ? (contrato.valor | currency:'BRL':'symbol':'1.2-2':'pt-BR')
+                      : 'Não informado' }}
+                  </td>
+
+                  <td>
+                    {{ contrato.dataCriacao
+                      ? (contrato.dataCriacao | date:'dd/MM/yyyy HH:mm')
+                      : 'Não informada' }}
+                  </td>
+
+                  <td>
+                    <span
+                      class="status-badge"
+                      [ngClass]="classeStatus(contrato.status)">
+                      {{ obterStatus(contrato.status) }}
+                    </span>
+                  </td>
+
+                  <td>
+                    <span
+                      class="status-badge"
+                      [ngClass]="classeStatusAssinatura(contrato.statusAssinatura)">
+                      {{ obterStatusAssinatura(contrato.statusAssinatura) }}
+                    </span>
+                  </td>
+
+                  <td class="acoes-contrato">
+
+                    <button
+                      type="button"
+                      class="btn-visualizar"
+                      [disabled]="carregandoDetalhes"
+                      (click)="visualizarContrato(contrato.id)">
+                      Visualizar
+                    </button>
+
+                    @if (contrato.status?.toUpperCase() !== 'CANCELADO') {
+
+                      <button
+                        type="button"
+                        class="btn-cancelar"
+                        [disabled]="carregando"
+                        (click)="cancelarContrato(contrato.id)">
+                        Cancelar
+                      </button>
+
+                    }
+
+                  </td>
+
+                </tr>
+
+              }
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      }
+
+    </section>
+
+    <!-- DETALHES DO CONTRATO -->
+
+    @if (carregandoDetalhes) {
+
+      <section class="detalhes-container">
+        <p>Carregando detalhes do contrato...</p>
+      </section>
+
+    }
+
+    @if (erroDetalhes) {
+
+      <section class="detalhes-container">
+
+        <div class="error-message">
+          {{ erroDetalhes }}
+        </div>
+
+        <button
+          type="button"
+          class="btn-fechar"
+          (click)="fecharDetalhes()">
+          Fechar
+        </button>
+
+      </section>
+
+    }
+
+    @if (contratoSelecionado; as contrato) {
+
+      <section class="detalhes-container" id="detalhes-contrato">
+
+        <div class="detalhes-header">
+
+          <div>
+            <h2>Contrato #{{ contrato.id }}</h2>
+            <p>Informações completas do contrato e do paciente.</p>
+          </div>
+
+          <button
+            type="button"
+            class="btn-fechar"
+            (click)="fecharDetalhes()">
+            Fechar detalhes ×
+          </button>
+
+        </div>
+
+        <!-- DADOS DO CONTRATO -->
+        <section class="secao-detalhes">
+
+          <h3>Dados do contrato</h3>
+
+          <div class="detalhes-grid">
+
+            <div class="detalhe-item">
+              <strong>Valor do tratamento</strong>
+              <p>
+                {{ contrato.valor != null
+                  ? (contrato.valor | currency:'BRL')
+                  : 'Não informado' }}
+              </p>
+            </div>
+
+            <div class="detalhe-item">
+              <strong>Status</strong>
+              <p>{{ obterStatus(contrato.status) }}</p>
+            </div>
+
+            <div class="detalhe-item">
+              <strong>Status da assinatura</strong>
+              <p>
+                <span
+                  class="status-badge"
+                  [ngClass]="classeStatusAssinatura(contrato.statusAssinatura)">
+                  {{ obterStatusAssinatura(contrato.statusAssinatura) }}
+                </span>
+              </p>
+            </div>
+
+            <div class="detalhe-item">
+              <strong>Data de criação</strong>
+              <p>
+                {{ contrato.dataCriacao
+                  ? (contrato.dataCriacao | date:'dd/MM/yyyy HH:mm')
+                  : 'Não informado' }}
+              </p>
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- DOCUMENTOS E ASSINATURAS -->
+        <section class="secao-detalhes documentos-assinaturas">
+
+          <h3>Documentos e assinaturas</h3>
+
+          <p class="documentos-descricao">
+            Acesse os documentos relacionados a este contrato.
+          </p>
+
+          <div class="documentos-acoes">
+
+            <button
+              type="button"
+              class="btn-documento"
+              [disabled]="carregandoPdfOriginal"
+              (click)="visualizarPdfOriginal(contrato.id)">
+
+              @if (carregandoPdfOriginal) {
+                Abrindo PDF original...
+              } @else {
+                ▤ Visualizar PDF original
+              }
+
+            </button>
+
+            <button
+              type="button"
+              class="btn-documento"
+              [disabled]="carregandoPdfAssinado"
+              (click)="visualizarPdfAssinado(contrato.id)">
+
+              @if (carregandoPdfAssinado) {
+                Abrindo PDF assinado...
+              } @else {
+                ✓ Visualizar PDF assinado
+              }
+
+            </button>
+
+            @if (contrato.statusAssinatura === 'ASSINADO') {
+
+              <button
+                type="button"
+                class="btn-documento"
+                [disabled]="baixandoPdfAssinado"
+                (click)="baixarPdfAssinado(contrato.id)">
+
+                @if (baixandoPdfAssinado) {
+                  Baixando PDF assinado...
+                } @else {
+                  ⬇ Baixar PDF assinado
+                }
+
+              </button>
+
+            }
+
+            @if (contrato.statusAssinatura === 'AGUARDANDO_ASSINATURA') {
+
+              <button
+                type="button"
+                class="btn-documento"
+                [disabled]="carregando"
+                (click)="sincronizarAssinatura(contrato.id)">
+
+                @if (carregando) {
+                  Sincronizando...
+                } @else {
+                  ↻ Sincronizar assinatura
+                }
+
+              </button>
+
+            }
+
+          </div>
+
+          @if (mensagemDocumento) {
+
+            <div class="error-message documento-mensagem">
+              {{ mensagemDocumento }}
+            </div>
+
+          }
+
+        </section>
+
+        <!-- DADOS PESSOAIS -->
+        <section class="secao-detalhes">
+
+          <h3>Dados pessoais do paciente</h3>
+
+          <div class="detalhes-grid">
+
+            <div class="detalhe-item">
+              <strong>Nome completo</strong>
+              <p>
+                {{ contrato.cliente?.nome || contrato.nomeCliente || 'Não informado' }}
+              </p>
+            </div>
+
+            <div class="detalhe-item">
+              <strong>CPF</strong>
+              <p>{{ contrato.cliente?.cpf || 'Não informado' }}</p>
+            </div>
+
+            <div class="detalhe-item">
+              <strong>RG</strong>
+              <p>{{ contrato.cliente?.rg || 'Não informado' }}</p>
+            </div>
+
+            <div class="detalhe-item">
+              <strong>Telefone</strong>
+              <p>
+                {{ contrato.cliente?.telefone || contrato.telefoneCliente || 'Não informado' }}
+              </p>
+            </div>
+
+            <div class="detalhe-item">
+              <strong>E-mail</strong>
+              <p>{{ contrato.cliente?.email || 'Não informado' }}</p>
+            </div>
+
+            <div class="detalhe-item">
+              <strong>CEP</strong>
+              <p>{{ contrato.cliente?.cep || 'Não informado' }}</p>
+            </div>
+
+            <div class="detalhe-item">
+              <strong>Estado</strong>
+              <p>{{ contrato.cliente?.estado || 'Não informado' }}</p>
+            </div>
+
+            <div class="detalhe-item">
+              <strong>Cidade</strong>
+              <p>{{ contrato.cliente?.cidade || 'Não informado' }}</p>
+            </div>
+
+            <div class="detalhe-item">
+              <strong>Bairro</strong>
+              <p>{{ contrato.cliente?.bairro || 'Não informado' }}</p>
+            </div>
+
+            <div class="detalhe-item">
+              <strong>Logradouro</strong>
+              <p>{{ contrato.cliente?.logradouro || 'Não informado' }}</p>
+            </div>
+
+            <div class="detalhe-item">
+              <strong>Número</strong>
+              <p>{{ contrato.cliente?.numero || 'Não informado' }}</p>
+            </div>
+
+            <div class="detalhe-item">
+              <strong>Complemento</strong>
+              <p>{{ contrato.cliente?.complemento || 'Não informado' }}</p>
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- HISTÓRICO DE SAÚDE -->
+        <section class="secao-detalhes">
+
+          <h3>Histórico de saúde do paciente</h3>
+
+          <div class="detalhes-grid">
+
+            <div class="detalhe-item">
+              <strong>Está em tratamento médico?</strong>
+              <p>{{ contrato.tratamentoMedico || 'Não informado' }}</p>
+            </div>
+
+            <div class="detalhe-item">
+              <strong>Utiliza medicamentos?</strong>
+              <p>{{ contrato.medicamentos || 'Não informado' }}</p>
+            </div>
+
+            <div class="detalhe-item">
+              <strong>Quais medicamentos?</strong>
+              <p>{{ contrato.medicamentosQuais || 'Não informado' }}</p>
+            </div>
+
+            <div class="detalhe-item">
+              <strong>Já esteve doente ou hospitalizado?</strong>
+              <p>{{ contrato.doenteOuHospitalizado || 'Não informado' }}</p>
+            </div>
+
+            <div class="detalhe-item">
+              <strong>Possui histórico de convulsões?</strong>
+              <p>{{ contrato.convulsoes || 'Não informado' }}</p>
+            </div>
+
+            <div class="detalhe-item">
+              <strong>Possui problemas sanguíneos?</strong>
+              <p>{{ contrato.problemasSanguineos || 'Não informado' }}</p>
+            </div>
+
+            <div class="detalhe-item">
+              <strong>Possui problemas com anestesia?</strong>
+              <p>{{ contrato.problemasAnestesia || 'Não informado' }}</p>
+            </div>
+
+            <div class="detalhe-item">
+              <strong>Já sofreu trauma na face?</strong>
+              <p>{{ contrato.traumaFace || 'Não informado' }}</p>
+            </div>
+
+            <div class="detalhe-item">
+              <strong>Está grávida?</strong>
+              <p>{{ contrato.gravida || 'Não informado' }}</p>
+            </div>
+
+            <div class="detalhe-item">
+              <strong>Possui histórico de febre reumática?</strong>
+              <p>{{ contrato.febreReumatica || 'Não informado' }}</p>
+            </div>
+
+            <div class="detalhe-item">
+              <strong>Possui problemas cardíacos?</strong>
+              <p>{{ contrato.problemasCardiacos || 'Não informado' }}</p>
+            </div>
+
+            <div class="detalhe-item">
+              <strong>Possui problemas renais?</strong>
+              <p>{{ contrato.problemasRenais || 'Não informado' }}</p>
+            </div>
+
+            <div class="detalhe-item">
+              <strong>Possui problemas gástricos?</strong>
+              <p>{{ contrato.problemasGastricos || 'Não informado' }}</p>
+            </div>
+
+            <div class="detalhe-item">
+              <strong>Possui problemas respiratórios?</strong>
+              <p>{{ contrato.problemasRespiratorios || 'Não informado' }}</p>
+            </div>
+
+            <div class="detalhe-item">
+              <strong>Possui diabetes?</strong>
+              <p>{{ contrato.diabetes || 'Não informado' }}</p>
+            </div>
+
+            <div class="detalhe-item">
+              <strong>Possui AIDS?</strong>
+              <p>{{ contrato.aids || 'Não informado' }}</p>
+            </div>
+
+            <div class="detalhe-item">
+              <strong>Possui hipertensão?</strong>
+              <p>{{ contrato.hipertensao || 'Não informado' }}</p>
+            </div>
+
+            <div class="detalhe-item">
+              <strong>Outras doenças?</strong>
+              <p>{{ contrato.outrasDoencas || 'Não informado' }}</p>
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- AUTORIZAÇÃO DE IMAGEM -->
+        <section class="secao-detalhes">
+
+          <h3>Autorização de uso de imagem</h3>
+
+          <div class="detalhes-grid">
+
+            <div class="detalhe-item">
+              <strong>Decisão do paciente</strong>
+              <p>{{ contrato.autorizacaoImagem || 'Não informado' }}</p>
+            </div>
+
+          </div>
+
+        </section>
+
+        <div class="detalhes-acoes">
+
+          <button
+            type="button"
+            class="btn-fechar"
+            (click)="fecharDetalhes()">
+            Fechar detalhes
+          </button>
+
+        </div>
+
+      </section>
+
+    }
+
+    <!-- DOCUMENTOS -->
+    <section class="bottom-info" id="documentos">
+
+      <div>
+
+        <span class="bottom-icon">▧</span>
+
+        <div>
+          <strong>Documentos da clínica</strong>
+          <p>Gerencie os documentos relacionados aos contratos.</p>
+        </div>
+
+      </div>
+
+      <a routerLink="/criar-contrato">
+        Criar novo contrato
+      </a>
+
+    </section>
+
+  </main>
+
+</div>
