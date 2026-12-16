@@ -2,6 +2,7 @@ import { Injectable, inject, PLATFORM_ID } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { isPlatformBrowser } from '@angular/common';
 import { Observable, tap } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 export interface LoginRequest {
   email: string;
@@ -22,7 +23,7 @@ export class AuthService {
   private http = inject(HttpClient);
   private platformId = inject(PLATFORM_ID);
 
-  private apiUrl = 'http://localhost:8080/api/auth';
+  private apiUrl = `${environment.apiUrl}/auth`;
 
   login(dados: LoginRequest): Observable<LoginResponse> {
 
@@ -40,7 +41,6 @@ export class AuthService {
 
       })
     );
-
   }
 
   logout(): void {
@@ -55,14 +55,10 @@ export class AuthService {
 
   estaAutenticado(): boolean {
 
-    // No servidor, não tentamos acessar o sessionStorage.
-    // A autenticação será verificada no navegador.
     if (!isPlatformBrowser(this.platformId)) {
       return true;
     }
 
     return !!sessionStorage.getItem('token');
-
   }
-
 }
