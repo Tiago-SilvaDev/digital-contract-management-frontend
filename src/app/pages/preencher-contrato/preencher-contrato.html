@@ -92,113 +92,145 @@
             <div class="form-grid">
 
               <div class="form-group full-width">
-                <label>Nome completo</label>
+                <label for="nome">Nome completo</label>
                 <input
                   type="text"
+                  id="nome"
                   name="nome"
                   [(ngModel)]="dadosCliente.nome"
                   required
+                  autocomplete="name"
                   placeholder="Digite seu nome completo">
               </div>
 
               <div class="form-group">
-                <label>CPF</label>
+                <label for="cpf">CPF</label>
                 <input
                   type="text"
+                  id="cpf"
                   name="cpf"
                   [(ngModel)]="dadosCliente.cpf"
                   required
+                  inputmode="numeric"
+                  autocomplete="off"
+                  maxlength="14"
                   placeholder="00000000000">
               </div>
 
               <div class="form-group">
-                <label>RG</label>
+                <label for="rg">RG</label>
                 <input
                   type="text"
+                  id="rg"
                   name="rg"
                   [(ngModel)]="dadosCliente.rg"
+                  autocomplete="off"
                   placeholder="Digite seu RG">
               </div>
 
               <div class="form-group">
-                <label>Telefone</label>
+                <label for="telefone">Telefone</label>
                 <input
                   type="tel"
+                  id="telefone"
                   name="telefone"
                   [(ngModel)]="dadosCliente.telefone"
                   required
+                  inputmode="tel"
+                  autocomplete="tel"
                   placeholder="Digite seu telefone">
               </div>
 
               <div class="form-group">
-                <label>E-mail</label>
+                <label for="email">E-mail</label>
                 <input
                   type="email"
+                  id="email"
                   name="email"
                   [(ngModel)]="dadosCliente.email"
+                  inputmode="email"
+                  autocomplete="email"
+                  autocapitalize="none"
                   placeholder="Digite seu e-mail">
               </div>
 
               <div class="form-group">
-                <label>CEP</label>
+                <label for="cep">CEP</label>
                 <input
                   type="text"
+                  id="cep"
                   name="cep"
                   [(ngModel)]="dadosCliente.cep"
+                  (blur)="buscarCep()"
+                  inputmode="numeric"
+                  autocomplete="postal-code"
+                  maxlength="9"
                   placeholder="00000000">
               </div>
 
               <div class="form-group">
-                <label>Estado</label>
+                <label for="estado">Estado</label>
                 <input
                   type="text"
+                  id="estado"
                   name="estado"
                   [(ngModel)]="dadosCliente.estado"
+                  autocomplete="address-level1"
                   placeholder="Ex: DF">
               </div>
 
               <div class="form-group">
-                <label>Cidade</label>
+                <label for="cidade">Cidade</label>
                 <input
                   type="text"
+                  id="cidade"
                   name="cidade"
                   [(ngModel)]="dadosCliente.cidade"
+                  autocomplete="address-level2"
                   placeholder="Digite sua cidade">
               </div>
 
               <div class="form-group">
-                <label>Bairro</label>
+                <label for="bairro">Bairro</label>
                 <input
                   type="text"
+                  id="bairro"
                   name="bairro"
                   [(ngModel)]="dadosCliente.bairro"
+                  autocomplete="address-level3"
                   placeholder="Digite seu bairro">
               </div>
 
               <div class="form-group">
-                <label>Logradouro</label>
+                <label for="logradouro">Logradouro</label>
                 <input
                   type="text"
+                  id="logradouro"
                   name="logradouro"
                   [(ngModel)]="dadosCliente.logradouro"
+                  autocomplete="address-line1"
                   placeholder="Rua, avenida...">
               </div>
 
               <div class="form-group">
-                <label>Número</label>
+                <label for="numero">Número</label>
                 <input
                   type="text"
+                  id="numero"
                   name="numero"
                   [(ngModel)]="dadosCliente.numero"
+                  autocomplete="off"
                   placeholder="Número">
               </div>
 
               <div class="form-group">
-                <label>Complemento</label>
+                <label for="complemento">Complemento</label>
                 <input
                   type="text"
+                  id="complemento"
                   name="complemento"
                   [(ngModel)]="dadosCliente.complemento"
+                  autocomplete="address-line2"
                   placeholder="Apartamento, bloco...">
               </div>
 
@@ -494,35 +526,13 @@
                     </p>
 
                     <p>
-                      <strong>RG:</strong>
-                      {{ dadosCliente.rg || '________________' }}
-                    </p>
-
-                    <p>
                       <strong>CPF:</strong>
                       {{ dadosCliente.cpf || '________________' }}
                     </p>
 
                     <p>
-                      <strong>Endereço:</strong>
-                      {{ dadosCliente.logradouro || '________________' }},
-                      {{ dadosCliente.numero || '____' }}
-                      {{ dadosCliente.complemento }}
-                    </p>
-
-                    <p>
-                      <strong>Bairro:</strong>
-                      {{ dadosCliente.bairro || '________________' }}
-                    </p>
-
-                    <p>
-                      <strong>Cidade:</strong>
-                      {{ dadosCliente.cidade || '________________' }}
-                    </p>
-
-                    <p>
-                      <strong>Estado:</strong>
-                      {{ dadosCliente.estado || '____' }}
+                      <strong>E-mail:</strong>
+                      {{ dadosCliente.email || '________________________________' }}
                     </p>
                   </div>
 
@@ -540,10 +550,10 @@
                     odontológicos (na área de Dentística), especificamente
                     o procedimento com lentes de contato dental em resina
                     composta, executado pela CIRURGIÃ-DENTISTA FABIANE
-                    ALMEIDA CINTRA FREIRE; com previsão de custos
-                    discriminada e autorização expressa para realizar
-                    o tratamento, que passam a integrar este contrato,
-                    conforme Consentimento Esclarecido anexo.
+                    ALMEIDA CINTRA FREIRE, com os valores previstos na
+                    cláusula segunda e autorização expressa para realizar
+                    o tratamento, conforme o Termo de Consentimento que
+                    integra este documento.
                   </p>
 
                   <h3 class="contract-section-title">
@@ -554,43 +564,42 @@
                     <strong>CLÁUSULA SEGUNDA:</strong>
                     O valor total dos honorários profissionais relativos
                     aos serviços odontológicos prestados é de
-
                     <strong>
-                      {{ contrato.valor | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+                      {{ contrato?.valor | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
                     </strong>,
-
                     representando a parte autorizada do tratamento.
                   </p>
 
                   <p>
                     <strong>§ 1º:</strong>
-                    O valor dos honorários, agora estipulado, poderá ser
-                    modificado mediante autorização prévia do(a) PACIENTE
-                    em caso de alteração do plano de tratamento.
+                    O valor dos honorários poderá ser modificado mediante
+                    autorização prévia do(a) PACIENTE em caso de alteração
+                    do plano de tratamento.
                   </p>
 
                   <p>
                     <strong>§ 2º:</strong>
                     O plano de tratamento poderá sofrer alterações nos
-                    casos em que a própria ciência não tenha alcance para
-                    solucionar ou por qualquer motivo que inviabilize
-                    a sua execução.
-                  </p>
-
-                  <p>
-                    <strong>§ 2º:</strong>
-                    Será considerado abandono ao tratamento quando o(a)
-                    PACIENTE não comparecer às sessões, nos casos em que
-                    se exigir duas ou mais sessões, e não comunicar ou
-                    justificar à CIRURGIÃ-DENTISTA a falta no prazo
-                    máximo de 5 (cinco) dias.
+                    casos em que os recursos técnicos e científicos
+                    disponíveis não sejam suficientes para solucionar a
+                    situação ou quando houver circunstâncias que
+                    inviabilizem sua execução.
                   </p>
 
                   <p>
                     <strong>§ 3º:</strong>
-                    Ocorrendo a rescisão contratual por qualquer uma
-                    das partes, os honorários ficarão estabelecidos
-                    da seguinte maneira:
+                    Será considerado abandono do tratamento quando o(a)
+                    PACIENTE não comparecer às sessões, nos casos em que
+                    forem necessárias duas ou mais sessões, e não comunicar
+                    ou justificar a falta à CIRURGIÃ-DENTISTA no prazo
+                    máximo de 5 (cinco) dias.
+                  </p>
+
+                  <p>
+                    <strong>§ 4º:</strong>
+                    Ocorrendo a rescisão contratual por qualquer uma das
+                    partes, os honorários serão estabelecidos da seguinte
+                    maneira:
                   </p>
 
                   <p class="contract-item">
@@ -607,78 +616,72 @@
                   <p class="contract-item">
                     III - Em qualquer caso de rescisão, a
                     CIRURGIÃ-DENTISTA providenciará um relatório sobre
-                    a condição atual do paciente, de maneira a realizar
-                    o ajuste financeiro, com pagamento ou devolução
-                    do dinheiro, somente após o qual se considerará
-                    rescindido o presente contrato.
-                  </p>
-
-                  <p>
-                    <strong>§ 4º:</strong>
-                    O não cumprimento de qualquer das obrigações
-                    constantes deste contrato implicará, a critério
-                    da parte inocente, na rescisão contratual,
-                    obrigando-se a parte infratora ao pagamento
-                    da multa penal, convencionada em 30% (trinta
-                    por cento) do valor total dos honorários,
-                    além de ficar responsável por despesas
-                    comprovadamente pagas ou assumidas pela parte
-                    sem culpa, desde que ocasionadas por esta
-                    negociação. E, ainda, as custas relativas
-                    a procedimentos legais e honorários advocatícios.
+                    a condição atual do(a) paciente, para realizar o
+                    ajuste financeiro, com pagamento ou devolução de
+                    valores, conforme o caso.
                   </p>
 
                   <p>
                     <strong>§ 5º:</strong>
+                    O não cumprimento das obrigações constantes deste
+                    contrato poderá implicar, a critério da parte
+                    inocente, na rescisão contratual e na aplicação de
+                    multa de 30% (trinta por cento) do valor total dos
+                    honorários, além das despesas e custas comprovadamente
+                    decorrentes do descumprimento e dos honorários
+                    advocatícios cabíveis.
+                  </p>
+
+                  <p>
+                    <strong>§ 6º:</strong>
                     O pagamento da penalidade prevista no parágrafo
-                    anterior deverá acontecer no prazo máximo de
-                    30 (trinta) dias, contados a partir da rescisão
-                    contratual e notificação da parte.
+                    anterior deverá acontecer no prazo máximo de 30
+                    (trinta) dias, contados a partir da rescisão
+                    contratual e da notificação da parte.
                   </p>
 
                   <h3 class="contract-section-title">GARANTIAS</h3>
 
                   <p>
-                    <strong>CLÁUSULA SEXTA:</strong>
-                    O(A) PACIENTE declara que foi devidamente
-                    informado(a) sobre os propósitos, riscos e
-                    alternativas de tratamento, bem como que
-                    a Odontologia não é uma ciência exata e que
-                    o prognóstico razoavelmente esperado, a partir
-                    do diagnóstico, poderá não se concretizar diante
-                    da resposta biológica do(a) PACIENTE e da própria
-                    limitação da ciência.
+                    <strong>CLÁUSULA TERCEIRA:</strong>
+                    O(A) PACIENTE declara que foi devidamente informado(a)
+                    sobre os propósitos, riscos e alternativas de
+                    tratamento, bem como que a Odontologia não é uma
+                    ciência exata e que o prognóstico razoavelmente
+                    esperado poderá não se concretizar diante da resposta
+                    biológica do(a) PACIENTE e das limitações da ciência.
                   </p>
 
                   <p>
                     <strong>§ 1º:</strong>
-                    São garantidas ao(à) PACIENTE a qualidade do
-                    serviço prestado e a assistência enquanto estiver
-                    com as lentes de contato. O(A) PACIENTE declara
-                    estar ciente de que a assistência e a manutenção
-                    não estão incluídas no preço dos honorários
-                    deste contrato, devendo pagar a quantia
-                    determinada pela CIRURGIÃ-DENTISTA no momento
-                    oportuno.
+                    São garantidas ao(à) PACIENTE a qualidade do serviço
+                    prestado e a assistência enquanto estiver com as
+                    lentes de contato. O(A) PACIENTE declara estar ciente
+                    de que a assistência e a manutenção não estão
+                    incluídas no preço dos honorários deste contrato,
+                    sendo cobradas à parte, conforme os valores informados
+                    na Carta de Informação ao Paciente.
                   </p>
 
                   <p>
                     <strong>§ 2º:</strong>
-                    O(A) PACIENTE declara estar ciente de que não
-                    possui garantia de fratura (quebra) nem de
-                    alteração de cor, já que depende do seu
-                    cuidado pessoal.
+                    O(A) PACIENTE declara estar ciente de que não há
+                    garantia contra fraturas (quebras) ou alterações de
+                    cor decorrentes de seus cuidados e hábitos pessoais,
+                    ressalvada a garantia de 1 (um) mês para ajustes e
+                    quebras, nas condições previstas na Carta de
+                    Informação ao Paciente.
                   </p>
 
                   <p>
                     <strong>§ 3º:</strong>
-                    O(A) PACIENTE deverá realizar a manutenção
-                    de 6 (seis) em 6 (seis) meses ou no máximo
-                    12 (doze) meses. Se não fizer neste período,
-                    a CIRURGIÃ-DENTISTA não se responsabilizará
-                    por eventuais danos causados exclusivamente
-                    pela negligência (falta de cuidado) do(a)
-                    PACIENTE.
+                    O(A) PACIENTE deverá realizar a manutenção nos
+                    intervalos informados na Carta de Informação ao
+                    Paciente (a cada 6 meses, ou a cada 4 meses para
+                    pacientes fumantes). A ausência de manutenção poderá
+                    afastar a responsabilidade da CIRURGIÃ-DENTISTA por
+                    danos causados exclusivamente pela negligência ou
+                    falta de cuidado do(a) PACIENTE.
                   </p>
 
                   <h3 class="contract-section-title">
@@ -686,33 +689,39 @@
                   </h3>
 
                   <p>
-                    <strong>CLÁUSULA DÉCIMA:</strong>
-                    A CIRURGIÃ-DENTISTA tem o dever de elaborar
-                    e manter atualizado o prontuário do(a) PACIENTE,
-                    sendo garantido seu acesso sempre que for
-                    solicitado, podendo receber o original do
-                    documento, mediante recibo discriminado
-                    de entrega.
+                    <strong>CLÁUSULA QUARTA:</strong>
+                    A CIRURGIÃ-DENTISTA tem o dever de elaborar e manter
+                    atualizado o prontuário do(a) PACIENTE, sendo
+                    garantido seu acesso sempre que for solicitado,
+                    podendo receber o original do documento, mediante
+                    recibo discriminado de entrega.
                   </p>
 
                   <p>
                     <strong>Parágrafo Único:</strong>
                     Caso o(a) PACIENTE solicite sua documentação
-                    radiográfica e demais exames, a
-                    CIRURGIÃ-DENTISTA se compromete a lhe entregar
-                    os documentos originais, após sua duplicação
-                    para arquivo do consultório. Caso a
-                    CIRURGIÃ-DENTISTA tenha pagado pelos exames,
-                    o(a) paciente deverá pagar o preço da duplicação.
+                    radiográfica e demais exames, a CIRURGIÃ-DENTISTA se
+                    compromete a fornecer os documentos, observadas as
+                    regras aplicáveis à guarda e à entrega dos originais
+                    e de suas cópias.
                   </p>
 
                   <h3 class="contract-section-title">FORO</h3>
 
                   <p>
-                    <strong>CLÁUSULA DÉCIMA PRIMEIRA:</strong>
-                    As partes elegem o foro da Comarca de Goiânia/GO
-                    para dirimir qualquer controvérsia decorrente
-                    deste contrato.
+                    <strong>CLÁUSULA QUINTA:</strong>
+                    Fica indicado o foro da Circunscrição Judiciária de
+                    Brasília/DF para tratar de controvérsias decorrentes
+                    deste contrato, respeitadas as regras legais
+                    aplicáveis e os direitos do consumidor quanto ao foro
+                    legalmente competente.
+                  </p>
+
+                  <p>
+                    E, por estarem justas, cientes e de acordo com as
+                    cláusulas e condições deste instrumento, as partes
+                    formalizam sua assinatura eletrônica, para que
+                    produza os efeitos legais.
                   </p>
 
                   <div class="contract-date">
@@ -884,8 +893,8 @@
 
                   <p>
                     O valor informado para a manutenção é de
-                    <strong>R$ 350,00</strong>, podendo sofrer alterações
-                    sem aviso prévio.
+                    <strong>R$ 350,00</strong>, podendo ser reajustado
+                    mediante comunicação prévia ao(à) paciente.
                   </p>
 
                   <h3 class="contract-section-title">8. GARANTIA E REPAROS</h3>
@@ -904,8 +913,8 @@
 
                   <p>
                     Após o prazo de garantia, o valor informado para reparo
-                    é de <strong>R$ 250,00 por lente</strong>, podendo
-                    sofrer alterações sem aviso prévio.
+                    é de <strong>R$ 250,00 por lente</strong>, podendo ser
+                    reajustado mediante comunicação prévia ao(à) paciente.
                   </p>
 
                   <h3 class="contract-section-title">
@@ -968,15 +977,9 @@
                   </p>
 
                   <div class="contract-patient-data">
-
                     <p>
                       <strong>Nome completo:</strong>
                       {{ dadosCliente.nome || '________________________________' }}
-                    </p>
-
-                    <p>
-                      <strong>RG:</strong>
-                      {{ dadosCliente.rg || '________________________' }}
                     </p>
 
                     <p>
@@ -984,6 +987,10 @@
                       {{ dadosCliente.cpf || '________________________' }}
                     </p>
 
+                    <p>
+                      <strong>E-mail:</strong>
+                      {{ dadosCliente.email || '________________________________' }}
+                    </p>
                   </div>
 
                   <h3 class="contract-section-title">
@@ -1090,15 +1097,9 @@
                   </p>
 
                   <div class="contract-patient-data">
-
                     <p>
                       <strong>Nome completo:</strong>
                       {{ dadosCliente.nome || '________________________________' }}
-                    </p>
-
-                    <p>
-                      <strong>RG:</strong>
-                      {{ dadosCliente.rg || '________________________' }}
                     </p>
 
                     <p>
@@ -1106,6 +1107,10 @@
                       {{ dadosCliente.cpf || '________________________' }}
                     </p>
 
+                    <p>
+                      <strong>E-mail:</strong>
+                      {{ dadosCliente.email || '________________________________' }}
+                    </p>
                   </div>
 
                   <h3 class="contract-section-title">
@@ -1124,34 +1129,12 @@
                   </p>
 
                   <ul>
-                    <li>
-                      Divulgação em materiais impressos e institucionais
-                      da clínica;
-                    </li>
-
-                    <li>
-                      Publicações em redes sociais e canais digitais
-                      profissionais;
-                    </li>
-
-                    <li>
-                      Apresentações de trabalhos científicos;
-                    </li>
-
-                    <li>
-                      Participação em congressos, cursos e eventos
-                      odontológicos;
-                    </li>
-
-                    <li>
-                      Apresentação de casos clínicos e divulgação
-                      profissional dos resultados dos tratamentos;
-                    </li>
-
-                    <li>
-                      Materiais de divulgação institucional e publicitária
-                      relacionados à atividade odontológica.
-                    </li>
+                    <li>Divulgação em materiais impressos e institucionais da clínica;</li>
+                    <li>Publicações em redes sociais e canais digitais profissionais;</li>
+                    <li>Apresentações de trabalhos científicos;</li>
+                    <li>Participação em congressos, cursos e eventos odontológicos;</li>
+                    <li>Apresentação de casos clínicos e divulgação profissional dos resultados dos tratamentos;</li>
+                    <li>Materiais de divulgação institucional e publicitária relacionados à atividade odontológica.</li>
                   </ul>
 
                   <h3 class="contract-section-title">
@@ -1348,12 +1331,8 @@
                   <ul>
                     <li>Escove os dentes pelo menos 3 (três) vezes ao dia;</li>
                     <li>Utilize fio dental após as refeições;</li>
-                    <li>
-                      Mantenha acompanhamento odontológico periódico;
-                    </li>
-                    <li>
-                      Evite acumular resíduos alimentares entre os dentes.
-                    </li>
+                    <li>Mantenha acompanhamento odontológico periódico;</li>
+                    <li>Evite acumular resíduos alimentares entre os dentes.</li>
                   </ul>
 
                   <p>
@@ -1379,10 +1358,7 @@
                     <li>Abrir embalagens;</li>
                     <li>Abrir garrafas;</li>
                     <li>Morder balas muito duras ou alimentos rígidos;</li>
-                    <li>
-                      Morder diretamente alimentos muito resistentes
-                      com os dentes da frente.
-                    </li>
+                    <li>Morder diretamente alimentos muito resistentes com os dentes da frente.</li>
                   </ul>
 
                   <p>
@@ -1404,21 +1380,14 @@
                   <p>Recomendamos os seguintes intervalos:</p>
 
                   <ul>
-                    <li>
-                      Pacientes não fumantes: manutenção a cada
-                      6 (seis) meses.
-                    </li>
-
-                    <li>
-                      Pacientes fumantes: manutenção a cada
-                      4 (quatro) meses.
-                    </li>
+                    <li>Pacientes não fumantes: manutenção a cada 6 (seis) meses.</li>
+                    <li>Pacientes fumantes: manutenção a cada 4 (quatro) meses.</li>
                   </ul>
 
                   <p>
                     O valor informado para a manutenção é de
-                    <strong>R$ 350,00</strong>, podendo sofrer alterações
-                    sem aviso prévio.
+                    <strong>R$ 350,00</strong>, podendo ser reajustado
+                    mediante comunicação prévia ao(à) paciente.
                   </p>
 
                   <p>
@@ -1447,7 +1416,8 @@
                   <p>
                     Após o período de garantia, o valor informado para
                     reparo é de <strong>R$ 250,00 por lente</strong>,
-                    podendo sofrer alterações sem aviso prévio.
+                    podendo ser reajustado mediante comunicação prévia
+                    ao(à) paciente.
                   </p>
 
                   <h3 class="contract-section-title">
@@ -1477,31 +1447,11 @@
                     Brasília, {{ hoje | date:'dd/MM/yyyy' }}.
                   </div>
 
-                  <!-- ÚNICAS ASSINATURAS: FINAL DOS DOCUMENTOS -->
-
-                  <div class="final-signatures">
-
-                    <div class="final-signature">
-                      <div class="signature-line"></div>
-
-                      <strong>
-                        {{ dadosCliente.nome || 'Nome do(a) paciente' }}
-                      </strong>
-
-                      <span>PACIENTE</span>
-                    </div>
-
-                    <div class="final-signature">
-                      <div class="signature-line"></div>
-
-                      <strong>
-                        Dra. Fabiane Almeida Cintra Freire
-                      </strong>
-
-                      <span>CRO/DF nº 9980</span>
-                      <span>CIRURGIÃ-DENTISTA</span>
-                    </div>
-
+                  <div class="document-footer">
+                    <p>
+                      Ao finalizar, os documentos serão reunidos em um único
+                      arquivo para assinatura eletrônica.
+                    </p>
                   </div>
 
                 </div>
