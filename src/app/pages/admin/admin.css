@@ -1,6 +1,9 @@
 :host {
   display: block;
   min-height: 100vh;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
   font-family: 'Segoe UI', sans-serif;
   color: #403a32;
 }
@@ -381,7 +384,10 @@
 
 .table-container {
   width: 100%;
+  max-width: 100%;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
   border-radius: 9px;
 }
 
