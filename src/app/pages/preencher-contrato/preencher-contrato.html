@@ -715,64 +715,8 @@
                     deste contrato.
                   </p>
 
-                  <p>
-                    E, por estarem justas, cientes e de acordo com
-                    todas as cláusulas e condições, as partes assinam
-                    este instrumento em 02 (duas) vias de igual teor,
-                    na presença de duas testemunhas, para que produza
-                    todos os efeitos legais.
-                  </p>
-
                   <div class="contract-date">
                     Brasília, {{ hoje | date:'dd/MM/yyyy' }}.
-                  </div>
-
-                  <div class="electronic-signature-notice">
-
-                    <div class="signature-icon">✓</div>
-
-                    <h3>Assinatura eletrônica</h3>
-
-                    <p>
-                      Este contrato será encaminhado para assinatura eletrônica.
-                    </p>
-
-                    <p>
-                      O(a) paciente receberá as instruções necessárias para
-                      confirmar sua identidade e concluir a assinatura por
-                      meio de uma plataforma especializada.
-                    </p>
-
-                    <div class="signature-parties">
-
-                      <div>
-                        <strong>PACIENTE</strong>
-                        <span>
-                          {{ dadosCliente.nome || 'Nome não informado' }}
-                        </span>
-                        <small>Assinatura eletrônica pendente</small>
-                      </div>
-
-                      <div>
-                        <strong>CIRURGIÃ-DENTISTA</strong>
-                        <span>Dra. Fabiane Almeida Cintra Freire</span>
-                        <small>CRO/DF nº 9980</small>
-                      </div>
-
-                    </div>
-
-                    <p class="signature-pending-note">
-                      A assinatura eletrônica será habilitada após a
-                      integração da plataforma de assinatura.
-                    </p>
-
-                  </div>
-
-                  <div class="contract-witnesses">
-                    <p>1. Testemunha: ______________________________</p>
-                    <p>CPF: _______________________________________</p>
-                    <p>2. Testemunha: ______________________________</p>
-                    <p>CPF: _______________________________________</p>
                   </div>
 
                 </div>
@@ -993,7 +937,8 @@
                 </div>
               </article>
             }
-                        <!-- ETAPA 5: TERMO DE CONSENTIMENTO -->
+
+            <!-- ETAPA 5: TERMO DE CONSENTIMENTO -->
 
             @case (5) {
               <article class="contract-document">
@@ -1108,48 +1053,6 @@
 
                   <div class="contract-date">
                     Brasília, {{ hoje | date:'dd/MM/yyyy' }}.
-                  </div>
-
-                  <div class="electronic-signature-notice">
-
-                    <div class="signature-icon">
-                      ✓
-                    </div>
-
-                    <h3>Assinatura eletrônica</h3>
-
-                    <p>
-                      Este termo será encaminhado para assinatura eletrônica,
-                      juntamente com os demais documentos do atendimento.
-                    </p>
-
-                    <div class="signature-parties">
-
-                      <div>
-                        <strong>PACIENTE</strong>
-
-                        <span>
-                          {{ dadosCliente.nome || 'Nome não informado' }}
-                        </span>
-
-                        <small>Assinatura eletrônica pendente</small>
-                      </div>
-
-                      <div>
-                        <strong>CIRURGIÃ-DENTISTA</strong>
-
-                        <span>Dra. Fabiane Almeida Cintra Freire</span>
-
-                        <small>CRO/DF nº 9980</small>
-                      </div>
-
-                    </div>
-
-                    <p class="signature-pending-note">
-                      A assinatura eletrônica será habilitada após a
-                      integração da plataforma de assinatura.
-                    </p>
-
                   </div>
 
                 </div>
@@ -1376,49 +1279,6 @@
                     Brasília, {{ hoje | date:'dd/MM/yyyy' }}.
                   </div>
 
-                  <div class="electronic-signature-notice">
-
-                    <div class="signature-icon">
-                      ✓
-                    </div>
-
-                    <h3>Assinatura eletrônica</h3>
-
-                    <p>
-                      A manifestação de vontade será registrada junto
-                      aos demais documentos do atendimento e encaminhada
-                      para assinatura eletrônica.
-                    </p>
-
-                    <div class="signature-parties">
-
-                      <div>
-                        <strong>PACIENTE</strong>
-
-                        <span>
-                          {{ dadosCliente.nome || 'Nome não informado' }}
-                        </span>
-
-                        <small>Assinatura eletrônica pendente</small>
-                      </div>
-
-                      <div>
-                        <strong>CIRURGIÃ-DENTISTA</strong>
-
-                        <span>Dra. Fabiane Almeida Cintra Freire</span>
-
-                        <small>CRO/DF nº 9980</small>
-                      </div>
-
-                    </div>
-
-                    <p class="signature-pending-note">
-                      A assinatura eletrônica será habilitada após
-                      a integração da plataforma de assinatura.
-                    </p>
-
-                  </div>
-
                 </div>
               </article>
             }
@@ -1617,49 +1477,30 @@
                     Brasília, {{ hoje | date:'dd/MM/yyyy' }}.
                   </div>
 
-                  <div class="electronic-signature-notice">
+                  <!-- ÚNICAS ASSINATURAS: FINAL DOS DOCUMENTOS -->
 
-                    <div class="signature-icon">
-                      ✓
+                  <div class="final-signatures">
+
+                    <div class="final-signature">
+                      <div class="signature-line"></div>
+
+                      <strong>
+                        {{ dadosCliente.nome || 'Nome do(a) paciente' }}
+                      </strong>
+
+                      <span>PACIENTE</span>
                     </div>
 
-                    <h3>Assinatura eletrônica</h3>
+                    <div class="final-signature">
+                      <div class="signature-line"></div>
 
-                    <p>
-                      A confirmação e assinatura eletrônica deste
-                      documento serão realizadas por meio da plataforma
-                      de assinatura digital, após sua integração ao
-                      sistema.
-                    </p>
+                      <strong>
+                        Dra. Fabiane Almeida Cintra Freire
+                      </strong>
 
-                    <div class="signature-parties">
-
-                      <div>
-                        <strong>PACIENTE</strong>
-
-                        <span>
-                          {{ dadosCliente.nome || 'Nome não informado' }}
-                        </span>
-
-                        <small>Assinatura eletrônica pendente</small>
-                      </div>
-
-                      <div>
-                        <strong>CIRURGIÃ-DENTISTA</strong>
-
-                        <span>
-                          Dra. Fabiane Almeida Cintra Freire
-                        </span>
-
-                        <small>CRO/DF nº 9980</small>
-                      </div>
-
+                      <span>CRO/DF nº 9980</span>
+                      <span>CIRURGIÃ-DENTISTA</span>
                     </div>
-
-                    <p class="signature-pending-note">
-                      A assinatura eletrônica será habilitada após
-                      a integração da plataforma de assinatura.
-                    </p>
 
                   </div>
 

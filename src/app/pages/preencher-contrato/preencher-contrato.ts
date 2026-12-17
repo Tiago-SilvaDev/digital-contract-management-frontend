@@ -47,7 +47,20 @@ export class PreencherContrato implements OnInit {
 
   hoje: Date = new Date();
 
-  etapaAtual: number = 1;
+  // ETAPA ATUAL: toda mudança leva a tela para o início
+  private _etapaAtual: number = 1;
+
+  get etapaAtual(): number {
+    return this._etapaAtual;
+  }
+
+  set etapaAtual(etapa: number) {
+    this._etapaAtual = etapa;
+
+    // Espera a nova etapa aparecer e sobe a tela
+    setTimeout(() => window.scrollTo({ top: 0, behavior: 'auto' }));
+  }
+
   totalEtapas: number = 7;
 
   etapas = [
@@ -106,40 +119,55 @@ export class PreencherContrato implements OnInit {
 
     this.contratoService.buscarPorToken(this.token).subscribe({
 
-      next: (resposta) => {
+      next: (resposta: any) => {
 
         this.contrato = resposta;
 
         this.contratoPreenchido =
           resposta.status === 'DADOS_PREENCHIDOS';
 
-        this.pdfGerado = !!resposta.arquivoPdf;
+        this.pdfGerado = !!resposta.pdfGerado;
 
-        // Recuperar autorização já salva no backend
+        // Recuperar dados do cliente (ignora campos vazios no banco)
+        const clienteSalvo = Object.fromEntries(
+          Object.entries(resposta.cliente ?? {})
+            .filter(([, valor]) => valor != null)
+        );
+
+        this.dadosCliente = {
+          ...this.dadosCliente,
+          ...clienteSalvo
+        };
+
+        // Recuperar histórico de saúde
+        const historicoSalvo = Object.fromEntries(
+          Object.entries(resposta.historicoSaude ?? {})
+            .filter(([, valor]) => valor != null)
+        );
+
+        this.historicoSaude = {
+          ...this.historicoSaude,
+          ...historicoSalvo
+        };
+
+        // Recuperar autorização de imagem
         if (resposta.autorizacaoImagem) {
           this.historicoSaude.autorizacaoImagem =
             resposta.autorizacaoImagem;
         }
 
-        // Recuperar dados do cliente
-        if (resposta.cliente) {
-          this.dadosCliente = {
-            ...this.dadosCliente,
-            ...resposta.cliente
-          };
-        }
-
-        // Se os dados já foram preenchidos,
-        // iniciar na etapa seguinte.
-        if (this.contratoPreenchido) {
+        // Voltar para a etapa em que o cliente parou
+        if (this.pdfGerado || resposta.autorizacaoImagem) {
+          this.etapaAtual = 7;
+        } else if (Object.keys(historicoSalvo).length > 0) {
+          this.etapaAtual = 3;
+        } else if (this.contratoPreenchido) {
           this.etapaAtual = 2;
         }
 
         this.carregando = false;
 
         this.cdr.detectChanges();
-
-        console.log('Contrato encontrado:', this.contrato);
 
       },
 
