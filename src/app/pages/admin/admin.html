@@ -239,6 +239,51 @@
 
       @if (!carregando && !erro && contratosRecentes.length > 0) {
 
+        <!-- BUSCA E FILTROS -->
+        <div class="filtros-contratos">
+
+          <div class="filtro-campo filtro-busca">
+            <label for="pesquisa-contrato">Buscar</label>
+            <input
+              id="pesquisa-contrato"
+              type="search"
+              placeholder="Nome ou telefone do cliente"
+              autocomplete="off"
+              [(ngModel)]="termoPesquisa" />
+          </div>
+
+          <div class="filtro-campo">
+            <label for="filtro-status">Situação</label>
+            <select
+              id="filtro-status"
+              [(ngModel)]="filtroStatus">
+              <option value="TODOS">Todos os contratos</option>
+              <option value="PENDENTE">Aguardando preenchimento</option>
+              <option value="PREENCHIDO">Dados preenchidos</option>
+              <option value="AGUARDANDO_ASSINATURA">Aguardando assinatura</option>
+              <option value="ASSINADO">Assinados</option>
+              <option value="CANCELADO">Cancelados</option>
+            </select>
+          </div>
+
+          @if (temFiltroAtivo) {
+
+            <button
+              type="button"
+              class="btn-limpar-filtros"
+              (click)="limparFiltros()">
+              Limpar filtros
+            </button>
+
+          }
+
+          <span class="filtros-contagem">
+            {{ contratosFiltrados.length }} de {{ contratosRecentes.length }}
+            {{ contratosRecentes.length === 1 ? 'contrato' : 'contratos' }}
+          </span>
+
+        </div>
+
         <div class="table-container">
 
           <table>
@@ -330,6 +375,16 @@
           </table>
 
         </div>
+
+        @if (contratosFiltrados.length === 0) {
+
+          <div class="empty-message">
+            <span>▤</span>
+            <strong>Nenhum contrato encontrado</strong>
+            <p>Nenhum contrato corresponde à busca ou ao filtro escolhido.</p>
+          </div>
+
+        }
 
       }
 

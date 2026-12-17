@@ -8,6 +8,7 @@ import {
   PLATFORM_ID
 } from '@angular/core';
 
+import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { ContratoService } from '../../service/ContratoService';
 import { AuthService } from '../../service/auth';
@@ -68,7 +69,7 @@ interface ContratoDetalhe extends ContratoResumo {
 @Component({
   selector: 'app-admin',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, FormsModule],
   templateUrl: './admin.html',
   styleUrl: './admin.css'
 })
@@ -515,9 +516,20 @@ export class Admin implements OnInit {
 
     if (pesquisa) {
 
-      resultado = resultado.filter(contrato =>
-        (contrato.nomeCliente ?? '').toLowerCase().includes(pesquisa)
-      );
+      // Pesquisa pelo nome ou pelo telefone (ignorando máscara).
+      const pesquisaNumeros = pesquisa.replace(/\D/g, '');
+
+      resultado = resultado.filter(contrato => {
+
+        const nome = (contrato.nomeCliente ?? '').toLowerCase();
+
+        const telefone = (contrato.telefoneCliente ?? '').replace(/\D/g, '');
+
+        return nome.includes(pesquisa)
+          || (pesquisaNumeros.length > 0
+            && telefone.includes(pesquisaNumeros));
+
+      });
 
     }
 
@@ -558,6 +570,23 @@ export class Admin implements OnInit {
     }
 
     return resultado;
+
+  }
+
+  // EXISTE ALGUM FILTRO ATIVO?
+  get temFiltroAtivo(): boolean {
+
+    return this.termoPesquisa.trim() !== ''
+      || this.filtroStatus !== 'TODOS';
+
+  }
+
+  // LIMPAR PESQUISA E FILTROS
+  limparFiltros(): void {
+
+    this.termoPesquisa = '';
+
+    this.filtroStatus = 'TODOS';
 
   }
 
