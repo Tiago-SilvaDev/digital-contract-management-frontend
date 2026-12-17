@@ -9,15 +9,11 @@
   box-sizing: border-box;
 }
 
-/* ESTRUTURA PRINCIPAL */
-
 .admin-container {
   display: flex;
   min-height: 100vh;
   background: #f8f6f1;
 }
-
-/* MENU LATERAL */
 
 .sidebar {
   width: 265px;
@@ -64,8 +60,6 @@
   letter-spacing: 1.5px;
   color: #a18c6c;
 }
-
-/* NAVEGAÇÃO */
 
 .menu {
   display: flex;
@@ -125,8 +119,6 @@
   font-weight: 600;
 }
 
-/* RODAPÉ DO MENU */
-
 .sidebar-footer {
   display: flex;
   align-items: center;
@@ -179,8 +171,6 @@
   color: #ae5e54;
 }
 
-/* CONTEÚDO PRINCIPAL */
-
 .main-content {
   flex: 1;
   min-width: 0;
@@ -222,8 +212,6 @@
   width: 40px;
   height: 40px;
 }
-
-/* BOAS-VINDAS */
 
 .welcome {
   position: relative;
@@ -275,8 +263,6 @@
   width: 100%;
   height: 100%;
 }
-
-/* INDICADORES */
 
 .statistics {
   display: grid;
@@ -338,8 +324,6 @@
   font-size: 11px;
 }
 
-/* CONTRATOS RECENTES */
-
 .recent-section {
   margin-top: 30px;
   padding: 25px;
@@ -395,56 +379,6 @@
   cursor: not-allowed;
 }
 
-/* PESQUISA E FILTROS */
-
-.filtros-contratos {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 22px;
-}
-
-.campo-pesquisa,
-.select-filtro {
-  height: 45px;
-  padding: 0 15px;
-  background: #fdfcf9;
-  border: 1px solid #e8dfd1;
-  border-radius: 9px;
-  outline: none;
-  color: #574936;
-  font-family: inherit;
-  font-size: 13px;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.campo-pesquisa {
-  flex: 1;
-  min-width: 0;
-}
-
-.campo-pesquisa::placeholder {
-  color: #aaa08f;
-}
-
-.select-filtro {
-  width: 230px;
-  cursor: pointer;
-}
-
-.campo-pesquisa:focus,
-.select-filtro:focus {
-  border-color: #b18b48;
-  box-shadow: 0 0 0 3px rgba(177, 139, 72, 0.12);
-}
-
-.campo-pesquisa:hover,
-.select-filtro:hover {
-  border-color: #d3bd98;
-}
-
-/* TABELA */
-
 .table-container {
   width: 100%;
   overflow-x: auto;
@@ -496,13 +430,12 @@ tbody tr:last-child td {
   border-bottom: none;
 }
 
-/* AÇÕES DOS CONTRATOS */
-
 .acoes-contrato {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
+  white-space: nowrap;
+}
+
+.acoes-contrato button + button {
+  margin-left: 8px;
 }
 
 .btn-visualizar,
@@ -544,8 +477,6 @@ tbody tr:last-child td {
   cursor: not-allowed;
 }
 
-/* STATUS */
-
 .status-badge {
   display: inline-flex;
   align-items: center;
@@ -581,8 +512,6 @@ tbody tr:last-child td {
   background: #eeeae3;
   color: #817564;
 }
-
-/* MENSAGENS */
 
 .message,
 .empty-message,
@@ -622,8 +551,6 @@ tbody tr:last-child td {
   border-radius: 8px;
   color: #ae5e54;
 }
-
-/* DOCUMENTOS */
 
 .bottom-info {
   display: flex;
@@ -681,8 +608,6 @@ tbody tr:last-child td {
 .bottom-info a:hover {
   background: #8e6c36;
 }
-
-/* DETALHES DO CONTRATO */
 
 .detalhes-container {
   margin-top: 30px;
@@ -795,8 +720,6 @@ tbody tr:last-child td {
   overflow-wrap: anywhere;
 }
 
-/* DOCUMENTOS E ASSINATURAS */
-
 .documentos-descricao {
   margin: -8px 0 20px;
   color: #918675;
@@ -846,8 +769,6 @@ tbody tr:last-child td {
   text-align: left;
 }
 
-/* BOTÕES DOS DETALHES */
-
 .btn-fechar {
   padding: 11px 19px;
   background: #f8f3e9;
@@ -872,16 +793,12 @@ tbody tr:last-child td {
   padding-top: 5px;
 }
 
-/* POSICIONAMENTO DAS SEÇÕES */
-
 #inicio,
 #clientes,
 #contratos,
 #documentos {
   scroll-margin-top: 25px;
 }
-
-/* CARREGAMENTO E ERROS DOS DETALHES */
 
 .detalhes-loading,
 .detalhes-erro {
@@ -902,8 +819,6 @@ tbody tr:last-child td {
   color: #ae5e54;
 }
 
-/* ANIMAÇÃO */
-
 @keyframes aparecer {
   from {
     opacity: 0;
@@ -915,8 +830,6 @@ tbody tr:last-child td {
     transform: translateY(0);
   }
 }
-
-/* RESPONSIVIDADE */
 
 @media (max-width: 1200px) {
   .statistics {
@@ -1013,16 +926,6 @@ tbody tr:last-child td {
     padding: 18px;
   }
 
-  .filtros-contratos {
-    align-items: stretch;
-    flex-direction: column;
-  }
-
-  .campo-pesquisa,
-  .select-filtro {
-    width: 100%;
-  }
-
   .detalhes-container {
     padding: 18px;
   }
@@ -1042,10 +945,6 @@ tbody tr:last-child td {
 
   .detalhe-item {
     min-height: auto;
-  }
-
-  .acoes-contrato {
-    flex-wrap: wrap;
   }
 
   .detalhes-acoes {

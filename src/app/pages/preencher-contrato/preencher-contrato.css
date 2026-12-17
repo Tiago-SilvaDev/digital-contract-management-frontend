@@ -719,3 +719,102 @@ button:disabled {
   }
 
 }
+
+.image-authorization-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 18px 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.authorization-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  background: #faf9f6;
+  border: 1px solid #dfd1bb;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.authorization-option:has(input:checked) {
+  background: #f5efe4;
+  border-color: #987642;
+  box-shadow: 0 0 0 3px rgba(152, 118, 66, 0.12);
+}
+
+.authorization-option input {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  min-height: 22px;
+  margin-top: 2px;
+  padding: 0;
+  accent-color: #987642;
+}
+
+.authorization-option span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.authorization-option strong {
+  color: #51412f;
+  font-size: 14px;
+}
+
+.authorization-option small {
+  color: #806f5b;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.form-card .contract-section-title {
+  margin: 28px 0 12px;
+  padding: 0 0 7px;
+  border-top: none;
+  border-bottom: 1px solid #ded5c8;
+  color: #806137;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  .brand-name {
+    font-size: 19px;
+    letter-spacing: 2px;
+  }
+
+  .brand-subtitle {
+    letter-spacing: 3px;
+  }
+
+  .document-section .contract-document {
+    margin: 20px -6px;
+    padding: 24px 16px;
+  }
+
+  .contract-content,
+  .contract-intro,
+  .contract-item {
+    text-align: left;
+  }
+
+  .authorization-option {
+    padding: 14px;
+  }
+}
+  .form-group input,
+  .link-container input {
+    font-size: 16px;
+  }

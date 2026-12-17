@@ -276,6 +276,11 @@
     align-items: flex-start;
   }
 
+  .form-group input,
+  .link-container input {
+    font-size: 16px;
+  }
+
   .form-actions {
     flex-direction: column-reverse;
   }
