@@ -77,6 +77,10 @@ export class PreencherContrato implements OnInit {
   mensagemSucesso: string = '';
   mensagemCep: string = '';
 
+  erroCpf: string = '';
+  erroTelefone: string = '';
+  erroEmail: string = '';
+
   private ultimoCepBuscado: string = '';
   private buscandoCep: boolean = false;
   private cepNaoEncontrado: string = '';
@@ -143,6 +147,10 @@ export class PreencherContrato implements OnInit {
           ...clienteSalvo
         };
 
+        this.dadosCliente.cpf = this.formatarCpf(this.dadosCliente.cpf);
+        this.dadosCliente.telefone =
+          this.formatarTelefone(this.dadosCliente.telefone);
+
         this.ultimoCepBuscado =
           (this.dadosCliente.cep ?? '').replace(/\D/g, '');
 
@@ -192,10 +200,232 @@ export class PreencherContrato implements OnInit {
 
   }
 
+  formatarCpf(valor: string): string {
+
+    const n = (valor ?? '').replace(/\D/g, '').slice(0, 11);
+
+    if (n.length <= 3) {
+      return n;
+    }
+
+    if (n.length <= 6) {
+      return `${n.slice(0, 3)}.${n.slice(3)}`;
+    }
+
+    if (n.length <= 9) {
+      return `${n.slice(0, 3)}.${n.slice(3, 6)}.${n.slice(6)}`;
+    }
+
+    return `${n.slice(0, 3)}.${n.slice(3, 6)}.${n.slice(6, 9)}-${n.slice(9)}`;
+
+  }
+
+  formatarTelefone(valor: string): string {
+
+    const n = (valor ?? '').replace(/\D/g, '').slice(0, 11);
+
+    if (n.length === 0) {
+      return '';
+    }
+
+    if (n.length <= 2) {
+      return `(${n}`;
+    }
+
+    if (n.length <= 6) {
+      return `(${n.slice(0, 2)}) ${n.slice(2)}`;
+    }
+
+    if (n.length <= 10) {
+      return `(${n.slice(0, 2)}) ${n.slice(2, 6)}-${n.slice(6)}`;
+    }
+
+    return `(${n.slice(0, 2)}) ${n.slice(2, 7)}-${n.slice(7)}`;
+
+  }
+
+  aoDigitarCpf(evento: Event): void {
+
+    const campo = evento.target as HTMLInputElement;
+    const formatado = this.formatarCpf(campo.value);
+
+    campo.value = formatado;
+    this.dadosCliente.cpf = formatado;
+
+    if (this.erroCpf) {
+      this.erroCpf = '';
+    }
+
+  }
+
+  aoDigitarTelefone(evento: Event): void {
+
+    const campo = evento.target as HTMLInputElement;
+    const formatado = this.formatarTelefone(campo.value);
+
+    campo.value = formatado;
+    this.dadosCliente.telefone = formatado;
+
+    if (this.erroTelefone) {
+      this.erroTelefone = '';
+    }
+
+  }
+
+  private cpfValido(numeros: string): boolean {
+
+    if (numeros.length !== 11 || /^(\d)\1{10}$/.test(numeros)) {
+      return false;
+    }
+
+    let soma = 0;
+
+    for (let i = 0; i < 9; i++) {
+      soma += Number(numeros[i]) * (10 - i);
+    }
+
+    let digito1 = (soma * 10) % 11;
+
+    if (digito1 === 10) {
+      digito1 = 0;
+    }
+
+    if (digito1 !== Number(numeros[9])) {
+      return false;
+    }
+
+    soma = 0;
+
+    for (let i = 0; i < 10; i++) {
+      soma += Number(numeros[i]) * (11 - i);
+    }
+
+    let digito2 = (soma * 10) % 11;
+
+    if (digito2 === 10) {
+      digito2 = 0;
+    }
+
+    return digito2 === Number(numeros[10]);
+
+  }
+
+  validarCpf(): boolean {
+
+    const numeros = (this.dadosCliente.cpf ?? '').replace(/\D/g, '');
+
+    if (!numeros) {
+
+      this.erroCpf = 'Informe o seu CPF.';
+
+      return false;
+
+    }
+
+    if (!this.cpfValido(numeros)) {
+
+      this.erroCpf = 'CPF inválido. Confira os números digitados.';
+
+      return false;
+
+    }
+
+    this.erroCpf = '';
+
+    return true;
+
+  }
+
+  validarTelefone(): boolean {
+
+    const numeros = (this.dadosCliente.telefone ?? '').replace(/\D/g, '');
+
+    if (!numeros) {
+
+      this.erroTelefone = 'Informe o seu telefone com DDD.';
+
+      return false;
+
+    }
+
+    const ddd = Number(numeros.slice(0, 2));
+    const tamanhoValido = numeros.length === 10 || numeros.length === 11;
+    const celularValido = numeros.length !== 11 || numeros[2] === '9';
+
+    if (!tamanhoValido || ddd < 11 || !celularValido) {
+
+      this.erroTelefone =
+        'Telefone inválido. Use o DDD e o número, por exemplo (61) 99999-9999.';
+
+      return false;
+
+    }
+
+    this.erroTelefone = '';
+
+    return true;
+
+  }
+
+  validarEmail(): boolean {
+
+    const email = (this.dadosCliente.email ?? '').trim();
+
+    if (!email) {
+
+      this.erroEmail =
+        'Informe o seu e-mail. Ele é necessário para a assinatura.';
+
+      return false;
+
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+
+      this.erroEmail = 'E-mail inválido. Confira o que foi digitado.';
+
+      return false;
+
+    }
+
+    this.erroEmail = '';
+
+    return true;
+
+  }
+
+  private validarDadosPessoais(): boolean {
+
+    const cpfOk = this.validarCpf();
+    const telefoneOk = this.validarTelefone();
+    const emailOk = this.validarEmail();
+
+    const primeiroInvalido =
+      !cpfOk ? 'cpf' : !telefoneOk ? 'telefone' : !emailOk ? 'email' : '';
+
+    if (primeiroInvalido) {
+
+      const campo = document.getElementById(primeiroInvalido);
+
+      campo?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      campo?.focus({ preventScroll: true });
+
+      return false;
+
+    }
+
+    return true;
+
+  }
+
   salvarDadosPessoais(): void {
 
     this.mensagemErro = '';
     this.mensagemSucesso = '';
+
+    if (!this.validarDadosPessoais()) {
+      return;
+    }
 
     const dadosParaEnvio = {
       ...this.dadosCliente,
