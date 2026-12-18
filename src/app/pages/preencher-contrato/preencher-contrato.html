@@ -11,6 +11,26 @@
     <div class="document-placeholder">
       <p>Carregando informações do contrato...</p>
     </div>
+  } @else if (statusAssinatura === 'ASSINADO') {
+
+    <section class="welcome-card">
+      <span class="section-label">CONTRATO ASSINADO</span>
+
+      <h1>Tudo certo! Recebemos a sua assinatura.</h1>
+
+      @if (contrato) {
+        <div class="patient-info">
+          <span>OBRIGADO(A)</span>
+          <h2>{{ contrato.nomeCliente }}</h2>
+        </div>
+      }
+
+      <p>
+        Seus documentos foram assinados com sucesso. Não é necessário
+        fazer mais nada. Em caso de dúvidas, entre em contato com a clínica.
+      </p>
+    </section>
+
   } @else {
 
     @if (mensagemErro) {

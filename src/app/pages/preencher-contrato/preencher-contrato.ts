@@ -47,6 +47,8 @@ export class PreencherContrato implements OnInit {
   contratoPreenchido: boolean = false;
   pdfGerado: boolean = false;
 
+  statusAssinatura: string = '';
+
   hoje: Date = new Date();
 
   private _etapaAtual: number = 1;
@@ -175,6 +177,39 @@ export class PreencherContrato implements OnInit {
           this.etapaAtual = 3;
         } else if (this.contratoPreenchido) {
           this.etapaAtual = 2;
+        }
+
+        if (this.pdfGerado && resposta.linkAssinatura) {
+
+          this.contratoService
+            .consultarStatusAssinatura(this.token)
+            .pipe(
+              finalize(() => {
+
+                this.carregando = false;
+
+                this.cdr.detectChanges();
+
+              })
+            )
+            .subscribe({
+
+              next: (status) => {
+
+                this.statusAssinatura = status.statusAssinatura ?? '';
+
+              },
+
+              error: (erro) => {
+
+                console.error('Erro ao consultar a assinatura:', erro);
+
+              }
+
+            });
+
+          return;
+
         }
 
         this.carregando = false;

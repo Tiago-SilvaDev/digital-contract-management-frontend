@@ -28,6 +28,19 @@ export class ContratoService {
     );
   }
 
+  // Consultar o status da assinatura pelo token
+  consultarStatusAssinatura(token: string): Observable<{
+    statusAssinatura: string;
+    linkAssinatura: string;
+  }> {
+    return this.http.get<{
+      statusAssinatura: string;
+      linkAssinatura: string;
+    }>(
+      `${this.apiUrl}/publico/${token}/status-assinatura`
+    );
+  }
+
   // Enviar dados do cliente
   preencherContrato(token: string, dadosCliente: any): Observable<void> {
     return this.http.post<void>(
