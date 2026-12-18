@@ -5,6 +5,7 @@ import {
   OnInit,
   inject,
   ChangeDetectorRef,
+  HostListener,
   PLATFORM_ID
 } from '@angular/core';
 
@@ -472,6 +473,111 @@ export class Admin implements OnInit {
       }
 
     });
+
+  }
+
+  @HostListener('document:keydown.escape')
+  aoApertarEsc(): void {
+
+    if (this.contratoSelecionado && !this.carregandoDetalhes) {
+      this.fecharDetalhes();
+    }
+
+  }
+
+  formatarResposta(valor?: string | null): string {
+
+    if (!valor) {
+      return 'Não informado';
+    }
+
+    const texto = valor.trim().toUpperCase();
+
+    if (texto === 'SIM') {
+      return 'Sim';
+    }
+
+    if (texto === 'NAO' || texto === 'NÃO') {
+      return 'Não';
+    }
+
+    if (texto === 'NAO_SE_APLICA') {
+      return 'Não se aplica';
+    }
+
+    return valor;
+
+  }
+
+  classeResposta(valor?: string | null): string {
+
+    const texto = (valor ?? '').trim().toUpperCase();
+
+    if (texto === 'SIM') {
+      return 'resposta-sim';
+    }
+
+    if (texto === 'NAO' || texto === 'NÃO') {
+      return 'resposta-nao';
+    }
+
+    return 'resposta-neutra';
+
+  }
+
+  formatarAutorizacaoImagem(valor?: string | null): string {
+
+    const texto = (valor ?? '').trim().toUpperCase();
+
+    if (texto === 'SIM') {
+      return 'Autoriza o uso da imagem';
+    }
+
+    if (texto === 'NAO' || texto === 'NÃO') {
+      return 'Não autoriza o uso da imagem';
+    }
+
+    return 'Não informado';
+
+  }
+
+  formatarCpf(valor?: string | null): string {
+
+    const numeros = (valor ?? '').replace(/\D/g, '');
+
+    if (numeros.length !== 11) {
+      return valor || 'Não informado';
+    }
+
+    return numeros.replace(/^(\d{3})(\d{3})(\d{3})(\d{2})$/, '$1.$2.$3-$4');
+
+  }
+
+  formatarTelefone(valor?: string | null): string {
+
+    const numeros = (valor ?? '').replace(/\D/g, '');
+
+    if (numeros.length === 11) {
+      return numeros.replace(/^(\d{2})(\d{5})(\d{4})$/, '($1) $2-$3');
+    }
+
+    if (numeros.length === 10) {
+      return numeros.replace(/^(\d{2})(\d{4})(\d{4})$/, '($1) $2-$3');
+    }
+
+    return valor || 'Não informado';
+
+  }
+
+  formatarCep(valor?: string | null): string {
+
+    const numeros = (valor ?? '').replace(/\D/g, '');
+
+    if (numeros.length !== 8) {
+      return valor || 'Não informado';
+    }
+
+    return numeros.replace(/^(\d{5})(\d{3})$/, '$1-$2');
 
   }
 
