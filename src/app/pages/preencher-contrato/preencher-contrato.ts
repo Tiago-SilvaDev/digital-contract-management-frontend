@@ -49,7 +49,6 @@ export class PreencherContrato implements OnInit {
 
   hoje: Date = new Date();
 
-  // ETAPA ATUAL: toda mudança leva a tela para o início
   private _etapaAtual: number = 1;
 
   get etapaAtual(): number {
@@ -59,7 +58,6 @@ export class PreencherContrato implements OnInit {
   set etapaAtual(etapa: number) {
     this._etapaAtual = etapa;
 
-    // Espera a nova etapa aparecer e sobe a tela
     setTimeout(() => window.scrollTo({ top: 0, behavior: 'auto' }));
   }
 
@@ -77,6 +75,8 @@ export class PreencherContrato implements OnInit {
 
   mensagemErro: string = '';
   mensagemSucesso: string = '';
+
+  private ultimoCepBuscado: string = '';
 
   dadosCliente = {
     nome: '',
@@ -130,7 +130,6 @@ export class PreencherContrato implements OnInit {
 
         this.pdfGerado = !!resposta.pdfGerado;
 
-        // Recuperar dados do cliente (ignora campos vazios no banco)
         const clienteSalvo = Object.fromEntries(
           Object.entries(resposta.cliente ?? {})
             .filter(([, valor]) => valor != null)
@@ -141,7 +140,9 @@ export class PreencherContrato implements OnInit {
           ...clienteSalvo
         };
 
-        // Recuperar histórico de saúde
+        this.ultimoCepBuscado =
+          (this.dadosCliente.cep ?? '').replace(/\D/g, '');
+
         const historicoSalvo = Object.fromEntries(
           Object.entries(resposta.historicoSaude ?? {})
             .filter(([, valor]) => valor != null)
@@ -152,13 +153,11 @@ export class PreencherContrato implements OnInit {
           ...historicoSalvo
         };
 
-        // Recuperar autorização de imagem
         if (resposta.autorizacaoImagem) {
           this.historicoSaude.autorizacaoImagem =
             resposta.autorizacaoImagem;
         }
 
-        // Voltar para a etapa em que o cliente parou
         if (this.pdfGerado || resposta.autorizacaoImagem) {
           this.etapaAtual = 7;
         } else if (Object.keys(historicoSalvo).length > 0) {
@@ -190,17 +189,23 @@ export class PreencherContrato implements OnInit {
 
   }
 
-  // SALVAR DADOS PESSOAIS
-
   salvarDadosPessoais(): void {
 
     this.mensagemErro = '';
     this.mensagemSucesso = '';
 
+    const dadosParaEnvio = {
+      ...this.dadosCliente,
+      cpf: (this.dadosCliente.cpf ?? '').replace(/\D/g, ''),
+      telefone: (this.dadosCliente.telefone ?? '').replace(/\D/g, ''),
+      cep: (this.dadosCliente.cep ?? '').replace(/\D/g, ''),
+      estado: (this.dadosCliente.estado ?? '').trim().toUpperCase()
+    };
+
     this.salvando = true;
 
     this.contratoService
-      .preencherContrato(this.token, this.dadosCliente)
+      .preencherContrato(this.token, dadosParaEnvio)
       .pipe(
         finalize(() => {
 
@@ -231,15 +236,10 @@ export class PreencherContrato implements OnInit {
 
           console.error('Erro ao enviar dados do cliente:', erro);
 
-          if (erro.status === 409) {
+          if (erro.status === 400) {
 
             this.mensagemErro =
-              'Este CPF já está cadastrado.';
-
-          } else if (erro.status === 400) {
-
-            this.mensagemErro =
-              'Verifique os dados preenchidos. Existem informações inválidas.';
+              'Verifique os dados: CPF com 11 números, telefone com DDD e CEP com 8 números.';
 
           } else {
 
@@ -256,15 +256,16 @@ export class PreencherContrato implements OnInit {
 
   }
 
-  // BUSCAR CEP
+  buscarCep(valor?: string): void {
 
-  buscarCep(): void {
+    const cep = (valor ?? this.dadosCliente.cep ?? '')
+      .replace(/\D/g, '');
 
-    const cep = this.dadosCliente.cep.replace(/\D/g, '');
-
-    if (cep.length !== 8) {
+    if (cep.length !== 8 || cep === this.ultimoCepBuscado) {
       return;
     }
+
+    this.ultimoCepBuscado = cep;
 
     this.http
       .get<any>(`https://viacep.com.br/ws/${cep}/json/`)
@@ -275,6 +276,8 @@ export class PreencherContrato implements OnInit {
           if (resposta.erro) {
 
             this.mensagemErro = 'CEP não encontrado.';
+
+            this.cdr.detectChanges();
 
             return;
 
@@ -289,11 +292,15 @@ export class PreencherContrato implements OnInit {
 
           this.cdr.detectChanges();
 
+          setTimeout(() => document.getElementById('numero')?.focus());
+
         },
 
         error: (erro) => {
 
           console.error('Erro ao consultar CEP:', erro);
+
+          this.ultimoCepBuscado = '';
 
           this.mensagemErro =
             'Não foi possível consultar o CEP.';
@@ -305,8 +312,6 @@ export class PreencherContrato implements OnInit {
       });
 
   }
-
-  // SALVAR HISTÓRICO DE SAÚDE
 
   salvarHistoricoSaude(): void {
 
@@ -353,8 +358,6 @@ export class PreencherContrato implements OnInit {
       });
 
   }
-
-  // SALVAR AUTORIZAÇÃO DE IMAGEM
 
   salvarAutorizacaoImagem(): void {
 
@@ -425,8 +428,6 @@ export class PreencherContrato implements OnInit {
 
   }
 
-  // IR PARA UMA ETAPA ESPECÍFICA
-
   irParaEtapa(etapa: number): void {
 
     if (etapa < 1 || etapa > this.totalEtapas) {
@@ -450,8 +451,6 @@ export class PreencherContrato implements OnInit {
 
   }
 
-  // AVANÇAR ETAPA
-
   avancarEtapa(): void {
 
     if (this.etapaAtual < this.totalEtapas) {
@@ -463,8 +462,6 @@ export class PreencherContrato implements OnInit {
     }
 
   }
-
-  // VOLTAR ETAPA
 
   voltarEtapa(): void {
 
@@ -478,9 +475,6 @@ export class PreencherContrato implements OnInit {
 
   }
 
-  // AO VOLTAR DA AUTENTIQUE PELO BOTÃO "VOLTAR" DO NAVEGADOR,
-  // TIRA O SPINNER PARA A TELA NÃO FICAR TRAVADA
-
   @HostListener('window:pageshow', ['$event'])
   aoVoltarParaPagina(evento: PageTransitionEvent): void {
 
@@ -493,8 +487,6 @@ export class PreencherContrato implements OnInit {
     }
 
   }
-
-  // FINALIZAR ATENDIMENTO E REDIRECIONAR PARA AUTENTIQUE
 
   finalizarAtendimento(): void {
 
@@ -523,7 +515,6 @@ export class PreencherContrato implements OnInit {
       return;
     }
 
-    // Se já existe um link, aproveitar o documento enviado.
     if (this.contrato?.linkAssinatura) {
 
       this.gerandoAssinatura = true;
@@ -536,7 +527,6 @@ export class PreencherContrato implements OnInit {
 
     }
 
-    // Se já existe PDF, não tentar enviar outro documento.
     if (this.pdfGerado) {
 
       this.mensagemErro =
@@ -566,7 +556,6 @@ export class PreencherContrato implements OnInit {
 
           this.pdfGerado = true;
 
-          // Atualizar os dados locais do contrato.
           this.contrato = {
             ...this.contrato,
             linkAssinatura: resposta.linkAssinatura,
@@ -575,7 +564,6 @@ export class PreencherContrato implements OnInit {
 
           if (resposta.linkAssinatura) {
 
-            // O spinner continua ligado até a página trocar.
             window.location.href = resposta.linkAssinatura;
 
           } else {

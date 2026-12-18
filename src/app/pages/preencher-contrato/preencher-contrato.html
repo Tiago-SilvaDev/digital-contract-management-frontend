@@ -161,6 +161,7 @@
                   id="cep"
                   name="cep"
                   [(ngModel)]="dadosCliente.cep"
+                  (input)="buscarCep($any($event.target).value)"
                   (blur)="buscarCep()"
                   inputmode="numeric"
                   autocomplete="postal-code"
