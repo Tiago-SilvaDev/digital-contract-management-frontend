@@ -78,6 +78,7 @@ export class PreencherContrato implements OnInit {
 
   private ultimoCepBuscado: string = '';
   private buscandoCep: boolean = false;
+  private cepNaoEncontrado: string = '';
 
   dadosCliente = {
     nome: '',
@@ -270,6 +271,10 @@ export class PreencherContrato implements OnInit {
       return;
     }
 
+    if (cep === this.cepNaoEncontrado) {
+      return;
+    }
+
     if (cep === this.ultimoCepBuscado && this.dadosCliente.logradouro) {
       return;
     }
@@ -283,46 +288,102 @@ export class PreencherContrato implements OnInit {
 
         next: (resposta) => {
 
-          this.buscandoCep = false;
-
           if (resposta.erro) {
 
-            this.mensagemErro = 'CEP não encontrado.';
-
-            this.cdr.detectChanges();
+            this.buscarCepAlternativo(cep);
 
             return;
 
           }
 
-          this.dadosCliente.estado = resposta.uf;
-          this.dadosCliente.cidade = resposta.localidade;
-          this.dadosCliente.bairro = resposta.bairro;
-          this.dadosCliente.logradouro = resposta.logradouro;
-
-          this.mensagemErro = '';
-
-          this.cdr.detectChanges();
-
-          setTimeout(() => document.getElementById('numero')?.focus());
+          this.preencherEndereco(
+            resposta.uf,
+            resposta.localidade,
+            resposta.bairro,
+            resposta.logradouro
+          );
 
         },
 
         error: (erro) => {
 
-          console.error('Erro ao consultar CEP:', erro);
+          console.error('Erro ao consultar o ViaCEP:', erro);
+
+          this.buscarCepAlternativo(cep);
+
+        }
+
+      });
+
+  }
+
+  private buscarCepAlternativo(cep: string): void {
+
+    this.http
+      .get<any>(`https://brasilapi.com.br/api/cep/v2/${cep}`)
+      .subscribe({
+
+        next: (resposta) => {
+
+          this.preencherEndereco(
+            resposta.state,
+            resposta.city,
+            resposta.neighborhood,
+            resposta.street
+          );
+
+        },
+
+        error: (erro) => {
+
+          console.error('Erro ao consultar a BrasilAPI:', erro);
 
           this.buscandoCep = false;
-          this.ultimoCepBuscado = '';
 
-          this.mensagemErro =
-            'Não foi possível consultar o CEP.';
+          if (erro.status === 404) {
+
+            this.cepNaoEncontrado = cep;
+
+            this.mensagemErro =
+              'CEP não encontrado. Preencha o endereço manualmente.';
+
+          } else {
+
+            this.ultimoCepBuscado = '';
+
+            this.mensagemErro =
+              'Não foi possível consultar o CEP. Preencha o endereço manualmente.';
+
+          }
 
           this.cdr.detectChanges();
 
         }
 
       });
+
+  }
+
+  private preencherEndereco(
+    estado: string,
+    cidade: string,
+    bairro: string,
+    logradouro: string
+  ): void {
+
+    this.buscandoCep = false;
+    this.cepNaoEncontrado = '';
+
+    this.dadosCliente.estado = estado ?? '';
+    this.dadosCliente.cidade = cidade ?? '';
+    this.dadosCliente.bairro = bairro ?? '';
+    this.dadosCliente.logradouro = logradouro ?? '';
+
+    this.mensagemErro = '';
+
+    this.cdr.detectChanges();
+
+    setTimeout(() => document.getElementById('numero')?.focus());
 
   }
 
