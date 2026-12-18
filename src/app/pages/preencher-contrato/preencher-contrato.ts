@@ -77,6 +77,7 @@ export class PreencherContrato implements OnInit {
   mensagemSucesso: string = '';
 
   private ultimoCepBuscado: string = '';
+  private buscandoCep: boolean = false;
 
   dadosCliente = {
     nome: '',
@@ -261,17 +262,28 @@ export class PreencherContrato implements OnInit {
     const cep = (valor ?? this.dadosCliente.cep ?? '')
       .replace(/\D/g, '');
 
-    if (cep.length !== 8 || cep === this.ultimoCepBuscado) {
+    if (cep.length !== 8) {
+      return;
+    }
+
+    if (this.buscandoCep) {
+      return;
+    }
+
+    if (cep === this.ultimoCepBuscado && this.dadosCliente.logradouro) {
       return;
     }
 
     this.ultimoCepBuscado = cep;
+    this.buscandoCep = true;
 
     this.http
       .get<any>(`https://viacep.com.br/ws/${cep}/json/`)
       .subscribe({
 
         next: (resposta) => {
+
+          this.buscandoCep = false;
 
           if (resposta.erro) {
 
@@ -300,6 +312,7 @@ export class PreencherContrato implements OnInit {
 
           console.error('Erro ao consultar CEP:', erro);
 
+          this.buscandoCep = false;
           this.ultimoCepBuscado = '';
 
           this.mensagemErro =
