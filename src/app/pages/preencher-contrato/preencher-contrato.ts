@@ -2,7 +2,8 @@ import {
   Component,
   inject,
   OnInit,
-  ChangeDetectorRef
+  ChangeDetectorRef,
+  HostListener
 } from '@angular/core';
 
 import { ActivatedRoute } from '@angular/router';
@@ -41,6 +42,7 @@ export class PreencherContrato implements OnInit {
 
   carregando: boolean = true;
   salvando: boolean = false;
+  gerandoAssinatura: boolean = false;
 
   contratoPreenchido: boolean = false;
   pdfGerado: boolean = false;
@@ -476,6 +478,22 @@ export class PreencherContrato implements OnInit {
 
   }
 
+  // AO VOLTAR DA AUTENTIQUE PELO BOTÃO "VOLTAR" DO NAVEGADOR,
+  // TIRA O SPINNER PARA A TELA NÃO FICAR TRAVADA
+
+  @HostListener('window:pageshow', ['$event'])
+  aoVoltarParaPagina(evento: PageTransitionEvent): void {
+
+    if (evento.persisted) {
+
+      this.gerandoAssinatura = false;
+
+      this.cdr.detectChanges();
+
+    }
+
+  }
+
   // FINALIZAR ATENDIMENTO E REDIRECIONAR PARA AUTENTIQUE
 
   finalizarAtendimento(): void {
@@ -501,8 +519,16 @@ export class PreencherContrato implements OnInit {
 
     }
 
+    if (this.gerandoAssinatura) {
+      return;
+    }
+
     // Se já existe um link, aproveitar o documento enviado.
     if (this.contrato?.linkAssinatura) {
+
+      this.gerandoAssinatura = true;
+
+      this.cdr.detectChanges();
 
       window.location.href = this.contrato.linkAssinatura;
 
@@ -521,6 +547,7 @@ export class PreencherContrato implements OnInit {
     }
 
     this.salvando = true;
+    this.gerandoAssinatura = true;
 
     this.contratoService
       .gerarPdf(this.token)
@@ -548,10 +575,12 @@ export class PreencherContrato implements OnInit {
 
           if (resposta.linkAssinatura) {
 
-            // Encaminhar o cliente para assinar.
+            // O spinner continua ligado até a página trocar.
             window.location.href = resposta.linkAssinatura;
 
           } else {
+
+            this.gerandoAssinatura = false;
 
             this.mensagemErro =
               'O documento foi gerado, mas o link de assinatura não foi disponibilizado pela Autentique. Entre em contato com a clínica.';
@@ -565,6 +594,8 @@ export class PreencherContrato implements OnInit {
         error: (erro) => {
 
           console.error('Erro ao finalizar atendimento:', erro);
+
+          this.gerandoAssinatura = false;
 
           this.mensagemErro =
             'Não foi possível finalizar o atendimento. Tente novamente.';

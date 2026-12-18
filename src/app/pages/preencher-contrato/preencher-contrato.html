@@ -1483,9 +1483,10 @@
             } @else {
               <button
                 type="button"
-                (click)="finalizarAtendimento()">
+                (click)="finalizarAtendimento()"
+                [disabled]="gerandoAssinatura">
 
-                Finalizar atendimento
+                {{ gerandoAssinatura ? 'Gerando documento...' : 'Finalizar atendimento' }}
 
               </button>
             }
@@ -1501,5 +1502,18 @@
   <footer class="page-footer">
     <p>DRA. FABIANE CINTRA — ODONTOLOGIA ESTÉTICA</p>
   </footer>
+
+  @if (gerandoAssinatura) {
+    <div class="loading-overlay" role="status" aria-live="polite">
+      <div class="loading-box">
+        <div class="spinner"></div>
+        <strong>Preparando seu documento</strong>
+        <p>
+          Você será redirecionado(a) para a assinatura eletrônica.
+          Não feche esta página.
+        </p>
+      </div>
+    </div>
+  }
 
 </div>
