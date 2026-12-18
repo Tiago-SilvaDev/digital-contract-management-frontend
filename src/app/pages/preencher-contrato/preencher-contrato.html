@@ -170,6 +170,15 @@
                   autocomplete="postal-code"
                   maxlength="9"
                   placeholder="00000000">
+
+                @if (mensagemCep) {
+                  <small
+                    class="field-error"
+                    role="alert"
+                    style="display:block;margin-top:6px;padding:8px 10px;border-radius:6px;background:#fdecea;color:#b42318;font-size:13px;line-height:1.4;">
+                    {{ mensagemCep }}
+                  </small>
+                }
               </div>
 
               <div class="form-group">

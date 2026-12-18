@@ -75,6 +75,7 @@ export class PreencherContrato implements OnInit {
 
   mensagemErro: string = '';
   mensagemSucesso: string = '';
+  mensagemCep: string = '';
 
   private ultimoCepBuscado: string = '';
   private buscandoCep: boolean = false;
@@ -264,7 +265,11 @@ export class PreencherContrato implements OnInit {
       .replace(/\D/g, '');
 
     if (cep.length !== 8) {
+
+      this.mensagemCep = '';
+
       return;
+
     }
 
     if (this.buscandoCep) {
@@ -344,14 +349,14 @@ export class PreencherContrato implements OnInit {
 
             this.cepNaoEncontrado = cep;
 
-            this.mensagemErro =
+            this.mensagemCep =
               'CEP não encontrado. Preencha o endereço manualmente.';
 
           } else {
 
             this.ultimoCepBuscado = '';
 
-            this.mensagemErro =
+            this.mensagemCep =
               'Não foi possível consultar o CEP. Preencha o endereço manualmente.';
 
           }
@@ -379,7 +384,7 @@ export class PreencherContrato implements OnInit {
     this.dadosCliente.bairro = bairro ?? '';
     this.dadosCliente.logradouro = logradouro ?? '';
 
-    this.mensagemErro = '';
+    this.mensagemCep = '';
 
     this.cdr.detectChanges();
 
@@ -596,15 +601,6 @@ export class PreencherContrato implements OnInit {
       this.cdr.detectChanges();
 
       window.location.href = this.contrato.linkAssinatura;
-
-      return;
-
-    }
-
-    if (this.pdfGerado) {
-
-      this.mensagemErro =
-        'O documento já foi gerado, mas o link de assinatura não está disponível. Entre em contato com a clínica.';
 
       return;
 
