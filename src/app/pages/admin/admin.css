@@ -1043,3 +1043,98 @@ tbody tr:last-child td {
     padding-bottom: 0;
   }
 }
+
+@media (max-width: 700px) {
+  .table-container {
+    overflow: visible;
+    border-radius: 0;
+  }
+
+  table {
+    min-width: 0;
+  }
+
+  table,
+  tbody,
+  tr,
+  td {
+    display: block;
+    width: 100%;
+  }
+
+  thead {
+    display: none;
+  }
+
+  tbody tr {
+    margin-bottom: 14px;
+    padding: 6px 16px 16px;
+    background: #fff;
+    border: 1px solid #eee8dd;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(87, 73, 54, 0.05);
+  }
+
+  tbody tr:hover {
+    background: #fff;
+  }
+
+  tbody tr td,
+  tbody tr:last-child td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid #f0ece5;
+    font-size: 13px;
+    text-align: right;
+  }
+
+  tbody tr td::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    color: #a19480;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-align: left;
+    text-transform: uppercase;
+  }
+
+  tbody tr td.celula-cliente {
+    display: block;
+    padding: 14px 0 12px;
+    text-align: left;
+  }
+
+  tbody tr td.celula-cliente::before {
+    display: none;
+  }
+
+  tbody tr td.celula-cliente strong {
+    font-size: 16px;
+  }
+
+  tbody tr td.acoes-contrato {
+    display: flex;
+    gap: 10px;
+    padding: 14px 0 0;
+    border-bottom: none;
+    white-space: normal;
+  }
+
+  tbody tr td.acoes-contrato::before {
+    display: none;
+  }
+
+  .acoes-contrato button + button {
+    margin-left: 0;
+  }
+
+  .acoes-contrato button {
+    flex: 1;
+    min-height: 44px;
+    font-size: 13px;
+  }
+}

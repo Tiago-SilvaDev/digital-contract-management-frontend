@@ -306,27 +306,27 @@
 
                 <tr>
 
-                  <td>
+                  <td class="celula-cliente" data-label="Cliente">
                     <strong>{{ obterNomeCliente(contrato) }}</strong>
                   </td>
 
-                  <td>
+                  <td data-label="Telefone">
                     {{ obterTelefone(contrato) }}
                   </td>
 
-                  <td>
+                  <td data-label="Valor">
                     {{ contrato.valor != null
                       ? (contrato.valor | currency:'BRL':'symbol':'1.2-2':'pt-BR')
                       : 'Não informado' }}
                   </td>
 
-                  <td>
+                  <td data-label="Data">
                     {{ contrato.dataCriacao
                       ? (contrato.dataCriacao | date:'dd/MM/yyyy HH:mm')
                       : 'Não informada' }}
                   </td>
 
-                  <td>
+                  <td data-label="Contrato">
                     <span
                       class="status-badge"
                       [ngClass]="classeStatus(contrato.status)">
@@ -334,7 +334,7 @@
                     </span>
                   </td>
 
-                  <td>
+                  <td data-label="Assinatura">
                     <span
                       class="status-badge"
                       [ngClass]="classeStatusAssinatura(contrato.statusAssinatura)">
