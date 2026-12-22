@@ -144,3 +144,29 @@ button span {
     font-size: 23px;
   }
 }
+
+/* SPINNER DO BOTÃO DE LOGIN */
+.login-card button .spinner-login {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: girar-spinner-login 0.7s linear infinite;
+}
+
+.login-card button:disabled {
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
+.login-card button:disabled:hover {
+  background: #b49355;
+}
+
+@keyframes girar-spinner-login {
+  to {
+    transform: rotate(360deg);
+  }
+}

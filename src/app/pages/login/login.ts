@@ -1,4 +1,3 @@
-
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -21,6 +20,10 @@ export class Login {
   carregando: boolean = false;
 
   entrar(): void {
+
+    if (this.carregando) {
+      return;
+    }
 
     if (!this.email || !this.senha) {
       alert('Preencha todos os campos.');

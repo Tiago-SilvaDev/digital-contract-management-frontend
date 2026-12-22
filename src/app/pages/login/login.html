@@ -59,9 +59,14 @@
 
       </div>
 
-      <button type="submit">
-        Entrar na plataforma
-        <span>→</span>
+      <button type="submit" [disabled]="carregando">
+        {{ carregando ? 'Entrando...' : 'Entrar na plataforma' }}
+
+        @if (carregando) {
+          <span class="spinner-login" aria-hidden="true"></span>
+        } @else {
+          <span>→</span>
+        }
       </button>
 
     </form>
