@@ -364,6 +364,18 @@
 
                     }
 
+                    @if (contrato.statusAssinatura?.toUpperCase() !== 'ASSINADO') {
+
+                      <button
+                        type="button"
+                        class="btn-cancelar"
+                        [disabled]="carregando"
+                        (click)="excluirContrato(contrato.id)">
+                        Excluir
+                      </button>
+
+                    }
+
                   </td>
 
                 </tr>

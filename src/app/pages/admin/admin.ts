@@ -993,4 +993,59 @@ export class Admin implements OnInit {
 
   }
 
+  // EXCLUIR CONTRATO
+  excluirContrato(id: number): void {
+
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+
+    const confirmar = window.confirm(
+      'Excluir este contrato definitivamente? Essa ação não pode ser desfeita.'
+    );
+
+    if (!confirmar) {
+      return;
+    }
+
+    this.carregando = true;
+
+    this.erro = '';
+
+    this.contratoService.excluirContrato(id).subscribe({
+
+      next: () => {
+
+        this.carregando = false;
+
+        alert('Contrato excluído com sucesso!');
+
+        if (this.contratoSelecionado?.id === id) {
+          this.contratoSelecionado = null;
+        }
+
+        this.buscarContratos();
+
+      },
+
+      error: (erro) => {
+
+        console.error('ERRO AO EXCLUIR CONTRATO:', erro);
+
+        this.carregando = false;
+
+        alert(
+          erro?.status === 409 || erro?.status === 500
+            ? 'Não foi possível excluir. Contratos assinados não podem ser excluídos.'
+            : 'Não foi possível excluir o contrato.'
+        );
+
+        this.cdr.detectChanges();
+
+      }
+
+    });
+
+  }
+
 }

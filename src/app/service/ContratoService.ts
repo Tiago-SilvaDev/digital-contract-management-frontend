@@ -120,6 +120,11 @@ export class ContratoService {
     );
   }
 
+  // Excluir contrato
+  excluirContrato(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  }
+
   // Visualizar PDF original
   visualizarPdf(token: string): Observable<Blob> {
     return this.http.get(
