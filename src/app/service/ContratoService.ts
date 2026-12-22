@@ -41,6 +41,20 @@ export class ContratoService {
     );
   }
 
+  // Verificar se o domínio do e-mail existe
+  verificarEmail(email: string): Observable<{
+    valido: boolean;
+    mensagem: string;
+  }> {
+    return this.http.get<{
+      valido: boolean;
+      mensagem: string;
+    }>(
+      `${this.apiUrl}/publico/verificar-email`,
+      { params: { email } }
+    );
+  }
+
   // Enviar dados do cliente
   preencherContrato(token: string, dadosCliente: any): Observable<void> {
     return this.http.post<void>(

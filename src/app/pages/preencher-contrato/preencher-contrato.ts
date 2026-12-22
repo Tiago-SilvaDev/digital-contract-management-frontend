@@ -406,18 +406,54 @@ export class PreencherContrato implements OnInit {
 
     const email = (this.dadosCliente.email ?? '').trim();
 
+    // O e-mail é opcional: em branco, a assinatura é feita pelo link.
     if (!email) {
 
-      this.erroEmail =
-        'Informe o seu e-mail. Ele é necessário para a assinatura.';
+      this.erroEmail = '';
 
-      return false;
+      return true;
 
     }
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
 
       this.erroEmail = 'E-mail inválido. Confira o que foi digitado.';
+
+      return false;
+
+    }
+
+    // ERROS DE DIGITAÇÃO COMUNS NOS PRINCIPAIS PROVEDORES
+    const dominiosErrados: Record<string, string> = {
+      'gmial.com': 'gmail.com',
+      'gmai.com': 'gmail.com',
+      'gamil.com': 'gmail.com',
+      'gnail.com': 'gmail.com',
+      'gmail.con': 'gmail.com',
+      'gmail.co': 'gmail.com',
+      'gmail.com.br': 'gmail.com',
+      'hotmial.com': 'hotmail.com',
+      'hotmai.com': 'hotmail.com',
+      'hotmal.com': 'hotmail.com',
+      'hotmail.con': 'hotmail.com',
+      'outlok.com': 'outlook.com',
+      'outlook.con': 'outlook.com',
+      'yaho.com': 'yahoo.com',
+      'yahooo.com': 'yahoo.com',
+      'yahoo.con': 'yahoo.com',
+      'iclod.com': 'icloud.com',
+      'icloud.con': 'icloud.com'
+    };
+
+    const posicaoArroba = email.lastIndexOf('@');
+    const usuario = email.substring(0, posicaoArroba);
+    const dominio = email.substring(posicaoArroba + 1).toLowerCase();
+
+    if (dominiosErrados[dominio]) {
+
+      this.erroEmail =
+        `Você quis dizer ${usuario}@${dominiosErrados[dominio]}? ` +
+        'Corrija o e-mail para continuar.';
 
       return false;
 
@@ -458,16 +494,75 @@ export class PreencherContrato implements OnInit {
     this.mensagemErro = '';
     this.mensagemSucesso = '';
 
+    if (this.salvando) {
+      return;
+    }
+
     if (!this.validarDadosPessoais()) {
       return;
     }
+
+    this.salvando = true;
+
+    const email = (this.dadosCliente.email ?? '').trim();
+
+    // Sem e-mail informado, não há o que verificar.
+    if (!email) {
+
+      this.enviarDadosPessoais();
+
+      return;
+
+    }
+
+    // CONFERE SE O DOMÍNIO DO E-MAIL EXISTE ANTES DE SALVAR
+    this.contratoService.verificarEmail(email).subscribe({
+
+      next: (resposta) => {
+
+        if (!resposta.valido) {
+
+          this.salvando = false;
+
+          this.erroEmail =
+            resposta.mensagem ||
+            'Este e-mail parece não existir. Confira se digitou corretamente.';
+
+          const campo = document.getElementById('email');
+
+          campo?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          campo?.focus({ preventScroll: true });
+
+          this.cdr.detectChanges();
+
+          return;
+
+        }
+
+        this.enviarDadosPessoais();
+
+      },
+
+      // Se a verificação falhar (rede, servidor), não impede o paciente.
+      error: () => {
+
+        this.enviarDadosPessoais();
+
+      }
+
+    });
+
+  }
+
+  private enviarDadosPessoais(): void {
 
     const dadosParaEnvio = {
       ...this.dadosCliente,
       cpf: (this.dadosCliente.cpf ?? '').replace(/\D/g, ''),
       telefone: (this.dadosCliente.telefone ?? '').replace(/\D/g, ''),
       cep: (this.dadosCliente.cep ?? '').replace(/\D/g, ''),
-      estado: (this.dadosCliente.estado ?? '').trim().toUpperCase()
+      estado: (this.dadosCliente.estado ?? '').trim().toUpperCase(),
+      email: (this.dadosCliente.email ?? '').trim()
     };
 
     this.salvando = true;
