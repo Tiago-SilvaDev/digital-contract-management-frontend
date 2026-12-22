@@ -20,7 +20,15 @@ export class CriarContrato {
   linkContrato: string = '';
   valor: number | null = null;
 
+  // Evita clique duplo: true enquanto o contrato está sendo criado
+  criando: boolean = false;
+
   gerarContrato(): void {
+
+    // Se já existe uma criação em andamento, ignora o novo clique
+    if (this.criando) {
+      return;
+    }
 
     if (
       !this.nomeCliente.trim() ||
@@ -38,6 +46,8 @@ export class CriarContrato {
       valor: this.valor
     };
 
+    this.criando = true;
+
     this.contratoService.criarContrato(dados).subscribe({
 
       next: (resposta) => {
@@ -49,6 +59,8 @@ export class CriarContrato {
         // Gera o link usando o endereço atual do sistema
         this.linkContrato =
           window.location.origin + '/preencher-contrato/' + resposta.token;
+
+        this.criando = false;
 
         this.cdr.detectChanges();
 
@@ -63,6 +75,10 @@ export class CriarContrato {
       error: (erro) => {
 
         console.error('Erro ao criar contrato:', erro);
+
+        this.criando = false;
+
+        this.cdr.detectChanges();
 
         alert('Não foi possível criar o contrato.');
 

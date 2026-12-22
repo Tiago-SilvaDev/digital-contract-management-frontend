@@ -94,8 +94,8 @@
           Cancelar
         </a>
 
-        <button type="submit">
-          Gerar contrato
+        <button type="submit" [disabled]="criando">
+          {{ criando ? 'Gerando contrato...' : 'Gerar contrato' }}
           <span>→</span>
         </button>
 
